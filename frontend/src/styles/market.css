@@ -1,7 +1,10 @@
 /* Additions for the live news ticker and diesel box. The original design (styles.css) is untouched. */
-.newsbar__via{flex:none;display:flex;align-items:center;padding:0 1rem;font-size:.75rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;color:var(--amber);text-decoration:none;border-right:1px solid var(--line-dark)}
-.newsbar__via:hover{text-decoration:underline}
-@media (max-width:519px){.newsbar__via{padding:0 .6rem;font-size:.65rem}}
+/* Full-width news strip: .newsband sits directly in the section (outside .container) and spans edge to edge.
+   The source tag is positioned on the wrapper, outside the strip's overflow:hidden area, so it is never clipped. */
+.newsband{position:relative;margin-bottom:2.4rem}
+.newsband .newsbar{margin-bottom:0}
+.newsband__tag{position:absolute;top:-13px;right:max(var(--gutter),calc((100% - var(--max)) / 2 + var(--gutter)));z-index:3;background:var(--amber);color:var(--ink);border:2px solid var(--ink);font-family:var(--font-body);font-weight:800;font-size:.66rem;letter-spacing:.06em;line-height:1;text-transform:uppercase;padding:.24rem .55rem;transform:skewX(-14deg);border-radius:0;pointer-events:none;white-space:nowrap}
+@media (max-width:519px){.newsband__tag{right:.75rem}}
 .newsbar__msg{padding:.8rem 1.6rem;font-size:.95rem;font-weight:600;color:var(--muted-inv);white-space:nowrap}
 
 .diesel__ph--live{border-style:solid;border-color:var(--line-dark)}

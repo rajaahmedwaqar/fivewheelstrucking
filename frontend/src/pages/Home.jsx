@@ -606,8 +606,8 @@ export default function Home() {
 </div>
 </section>
 <section className="sec sec--angle s-paper" id="news" aria-labelledby="blog-h">
-<div className="container">
 <NewsTicker />
+<div className="container">
 <div className="sec-head">
 <p className="eyebrow">From the blog</p>
 <h2 id="blog-h">Road-tested <span className="u-red">know-how</span>

@@ -20,11 +20,14 @@ export default function NewsTicker() {
     </a>
   ))
 
+  // Source credit, shown once for the whole feed (taken from the feed itself); each headline also links to its original article.
+  const source = articles[0]?.publisher
+
   return (
-    <div className="newsbar reveal" role="region" aria-label="Live trucking news">
+    <div className="newsband reveal">
+      {source && <span className="newsband__tag" data-placeholder="news-source">Via {source}</span>}
+      <div className="newsbar" role="region" aria-label="Live trucking news">
       <div className="newsbar__label"><i aria-hidden="true"></i>Live news</div>
-      {/* Publisher credit, shown once for the whole feed; each headline also links to its original article. */}
-      <a className="newsbar__via" href="https://www.freightwaves.com/" target="_blank" rel="noopener noreferrer">via FreightWaves</a>
       <div className="newsbar__view">
         <div className="newsbar__track">
           <div className="newsbar__group">
@@ -35,6 +38,7 @@ export default function NewsTicker() {
           </div>
           {articles.length > 0 && <div className="newsbar__group" aria-hidden="true">{links(true)}</div>}
         </div>
+      </div>
       </div>
     </div>
   )
