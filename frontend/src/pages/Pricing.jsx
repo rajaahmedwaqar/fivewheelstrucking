@@ -31,7 +31,6 @@ export default function Pricing() {
 <section className="sec sec--angle s-paper" aria-labelledby="pt-h">
 <div className="container">
 <h2 id="pt-h" className="sr">Pricing by equipment</h2>
-<p className="lead" style={{ "marginBottom": "1.6rem" }}>Our fee is a percentage of the gross on each load we book.</p>
 <div className="price-wrap reveal">
 <table className="price" id="table" aria-labelledby="pt-h">
 <thead>

@@ -14,7 +14,13 @@
 @media (max-width: 420px) { .brand img { height: 42px; } .header-cta .btn { padding: .5rem .8rem; } }
 
 /* ---------- 2. Route strip ---------- */
-.hero .marquee { transform: skewY(-.9deg); bottom: calc(var(--cut) * .18); }
+/* The strip straddles the bottom edge of the hero: it is tilted (left end lower), so its lower-left part runs
+   over the top of the next section instead of stopping at the hero edge. For that the hero must not clip it
+   (overflow visible); the video/poster/shade are clipped by .hero__media instead. left/right are 0 so the strip
+   adds no horizontal scroll. */
+.hero { overflow: visible; }
+.hero__media { overflow: hidden; }
+.hero .marquee { transform: skewY(-.9deg); left: 0; right: 0; bottom: -1.1rem; }
 .hero .marquee__track { padding-block: .38rem; }
 .hero .marquee span { font-size: 1.05rem; padding-inline: .9rem; gap: 1.6rem; }
 .hero .marquee span::after { width: 8px; height: 8px; }
