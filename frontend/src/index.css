@@ -6,6 +6,7 @@
 @import "./styles/styles.css";
 @import "./styles/market.css";
 @import "./styles/sizing.css";
+@import "./styles/hero-stage.css";
 
 /* Brand tokens exposed to Tailwind (same values as the :root tokens in styles.css). */
 @theme {

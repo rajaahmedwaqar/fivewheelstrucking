@@ -12,11 +12,7 @@
   --max: 1200px;                            /* content width (was 1240px) */
 }
 
-/* Home hero title: max 64px (was 96px). Later rules in styles.css set this per breakpoint, so repeat it here. */
-.hero h1 { font-size: clamp(2.5rem, 5.2vw, 4rem); margin-bottom: 1.2rem; }
-
-/* Hero fills the first screen on laptops but does not balloon on large monitors. */
-.hero { min-height: clamp(520px, calc(100svh - 119px), 760px); padding-block: 4rem calc(var(--cut) + 5.5rem); }
+/* The home hero's own sizes live in hero-stage.css. */
 
 /* Section rhythm: less empty space above/below each section (was ~200px / ~112px at 1440px wide). */
 .sec { padding-block: calc(var(--cut) + clamp(2rem, 4.5vw, 4rem)) clamp(3rem, 5.5vw, 5rem); }
