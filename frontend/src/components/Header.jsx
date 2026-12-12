@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { CONTACT, NAV } from '../lib/contact.js'
+import { NAV } from '../lib/contact.js'
 import { IconSprite } from './Icon.jsx'
 
 export default function Header() {
@@ -31,15 +31,6 @@ export default function Header() {
   return (
     <header id="site-header">
       <IconSprite />
-      <div className="announce">
-        <div className="container">
-          <p className="announce__msg" style={{ margin: 0 }}>
-            <span className="pulse" aria-hidden="true"></span>
-            <span>Now accepting owner-operators <span className="long">and small fleets</span></span>
-          </p>
-          <a href={CONTACT.phoneHref}>{CONTACT.phoneDisplay}</a>
-        </div>
-      </div>
       <div className="site-header">
         <div className="container">
           <Link className="brand" to="/" aria-label="FiveWheels Trucking — home">

@@ -4,14 +4,13 @@
 
 /* ---------- 1. Header (site-wide) ---------- */
 :root { --header-h: 56px; }
-#site-header { min-height: calc(var(--header-h) + 31px); }
-.announce { font-size: .78rem; border-bottom: 2px solid var(--red); }
-.announce .container { min-height: 29px; padding-block: 0; }
+/* The top announcement bar was removed, so the header is just the main bar (56px + 1px border). */
+#site-header { min-height: calc(var(--header-h) + 1px); }
 .brand img { height: 38px; }
 .nav a { font-size: .9rem; padding: .4rem .6rem; }
 .nav a::after { left: .6rem; right: .6rem; bottom: .1rem; }
 .header-cta .btn { padding: .5rem 1.1rem; font-size: .82rem; }
-.mobile-nav { inset: calc(var(--header-h) + 31px) 0 0 0; }
+.mobile-nav { inset: calc(var(--header-h) + 1px) 0 0 0; }
 @media (max-width: 420px) { .brand img { height: 42px; } .header-cta .btn { padding: .5rem .8rem; } }
 
 /* ---------- 2. Route strip ---------- */
@@ -23,7 +22,7 @@
 
 /* ---------- 3. Hero stage ---------- */
 .hero {
-  min-height: max(540px, calc(100svh - 88px));
+  min-height: max(540px, calc(100svh - 57px));
   padding-block: 2rem calc(var(--cut) * .18 + 3.4rem);
 }
 .hero__shade {
