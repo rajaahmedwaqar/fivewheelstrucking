@@ -1,0 +1,44 @@
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+import express from 'express'
+import cors from 'cors'
+import helmet from 'helmet'
+import { createLeadsController } from './controllers/leadsController.js'
+import { createLeadsRouter } from './routes/leads.js'
+import * as defaultLeadsService from './services/leadsService.js'
+import { errorHandler, notFound } from './middleware/errorHandler.js'
+
+// leadsService is injectable so tests can run without a database.
+export function createApp({ leadsService = defaultLeadsService } = {}) {
+  const app = express()
+
+  // Set TRUST_PROXY=1 when deployed behind a reverse proxy so rate limiting sees real visitor IPs.
+  if (process.env.TRUST_PROXY) app.set('trust proxy', Number(process.env.TRUST_PROXY) || process.env.TRUST_PROXY)
+  app.disable('x-powered-by')
+  // Default helmet CSP, plus video embeds (YouTube / Vimeo) for the driver-stories modal.
+  app.use(helmet({
+    contentSecurityPolicy: {
+      directives: { 'frame-src': ["'self'", 'https://www.youtube-nocookie.com', 'https://player.vimeo.com'] },
+    },
+  }))
+
+  const origins = (process.env.FRONTEND_ORIGIN || 'http://localhost:5173').split(',').map((s) => s.trim())
+  app.use(cors({ origin: origins, methods: ['POST', 'GET'] }))
+  app.use(express.json({ limit: '16kb' }))
+
+  app.get('/api/health', (req, res) => res.json({ ok: true }))
+  app.use('/api/leads', createLeadsRouter(createLeadsController({ leadsService })))
+
+  app.use('/api', notFound)
+
+  // Production: serve the built React app from this server (SERVE_FRONTEND=1), with a fallback so deep links like /contact work.
+  if (process.env.SERVE_FRONTEND) {
+    const dist = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../frontend/dist')
+    app.use(express.static(dist))
+    app.use((req, res, next) => (req.method === 'GET' ? res.sendFile(path.join(dist, 'index.html')) : next()))
+  }
+
+  app.use(notFound)
+  app.use(errorHandler)
+  return app
+}

@@ -1,0 +1,15 @@
+/* Tailwind is loaded WITHOUT its preflight reset: the original design ships its own
+   reset and base styles (styles.css), and the visual design must not change. */
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+/* The original design, unchanged. */
+@import "./styles/styles.css";
+
+/* Brand tokens exposed to Tailwind (same values as the :root tokens in styles.css). */
+@theme {
+  --color-ink: #0B1117;
+  --color-steel: #1B2A3A;
+  --color-paper: #F3F0EB;
+  --color-amber: #FFB81C;
+  --color-red: #E5231B;
+}
