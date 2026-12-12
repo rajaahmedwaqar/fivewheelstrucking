@@ -79,22 +79,12 @@ export default function Home() {
       ]}
     >
  <section className="hero" aria-labelledby="hero-title">
-<div className="road" aria-hidden="true">
-</div>
 <div className="hero__media" aria-hidden="true">
 <img className="hero__poster" src="/assets/hero-poster.jpg" alt="" width="1280" height="720" fetchPriority="high" />
 <video className="hero__video" muted loop playsInline autoPlay preload="none" tabIndex="-1">
 <source data-src="/assets/hero.webm" type="video/webm" />
 <source data-src="/assets/hero.mp4" type="video/mp4" />
 </video>
-</div>
-<div className="hero__streaks" aria-hidden="true">
-<i>
-</i>
-<i>
-</i>
-<i>
-</i>
 </div>
 <div className="hero__shade" aria-hidden="true">
 </div>

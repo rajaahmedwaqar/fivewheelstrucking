@@ -1,0 +1,31 @@
+/* Sizing pass. The original design used very large display type and very generous spacing (96px page titles,
+   74px section headings, ~200px of padding above each section). This file brings them down to normal website
+   proportions at 1366-1920px wide screens while keeping the same fonts, colours, layout and diagonal section edges.
+   It loads AFTER styles.css and only overrides sizes. Delete its import in index.css to restore the original scale. */
+
+:root {
+  --fs-h1: clamp(2.4rem, 4.4vw, 3.5rem);   /* inner-page titles: max 56px (was 96px) */
+  --fs-h2: clamp(1.9rem, 3.1vw, 2.6rem);   /* section headings: max ~42px (was 74px) */
+  --fs-h3: clamp(1.3rem, 1.7vw, 1.55rem);  /* card headings: max ~25px (was 34px) */
+  --fs-lead: clamp(1.05rem, 0.4vw + 0.95rem, 1.2rem);
+  --cut: clamp(18px, 4.5vw, 80px);          /* depth of the diagonal section edges (was up to 130px) */
+  --max: 1200px;                            /* content width (was 1240px) */
+}
+
+/* Home hero title: max 64px (was 96px). Later rules in styles.css set this per breakpoint, so repeat it here. */
+.hero h1 { font-size: clamp(2.5rem, 5.2vw, 4rem); margin-bottom: 1.2rem; }
+
+/* Hero fills the first screen on laptops but does not balloon on large monitors. */
+.hero { min-height: clamp(520px, calc(100svh - 119px), 760px); padding-block: 4rem calc(var(--cut) + 5.5rem); }
+
+/* Section rhythm: less empty space above/below each section (was ~200px / ~112px at 1440px wide). */
+.sec { padding-block: calc(var(--cut) + clamp(2rem, 4.5vw, 4rem)) clamp(3rem, 5.5vw, 5rem); }
+.page-hero { padding-block: clamp(2.5rem, 5vw, 4rem) calc(var(--cut) + 2.5rem); }
+.site-footer { padding-block: calc(var(--cut) + 3rem) 2rem; }
+
+/* Other oversized display numbers/text. */
+.why__n { font-size: 2.4rem; }
+.phone-big { font-size: clamp(1.9rem, 3.6vw, 2.6rem); }
+.stat__num { font-size: clamp(2.4rem, 5vw, 3.6rem); }
+.qa-big { font-size: clamp(1.7rem, 3vw, 2.4rem); }
+.prose h2 { font-size: clamp(1.6rem, 2.6vw, 2.1rem); }
