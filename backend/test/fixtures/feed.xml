@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:media="http://search.yahoo.com/mrss/">
+<channel><title>FreightWaves</title>
+<item>
+  <title>FMCSA proposes new rules for owner-operators &#8211; what carriers need to know</title>
+  <link>https://www.freightwaves.com/news/fmcsa-new-rules/?utm_source=rss#top</link>
+  <pubDate>Fri, 11 Dec 2026 21:15:02 +0000</pubDate>
+  <category><![CDATA[Compliance & Regulation]]></category><category><![CDATA[News]]></category>
+  <guid isPermaLink="false">https://www.freightwaves.com/?p=1</guid>
+  <description><![CDATA[<p>Drivers &amp; carriers face <b>new</b> rules <script>alert(1)</script>today &#8217;s ruling&#8230; [&#8230;]</p><p>The post <a href="https://x">FMCSA</a> appeared first on FreightWaves.</p>]]></description>
+  <content:encoded><![CDATA[<p>FULL ARTICLE BODY SECRET-TEXT-SHOULD-NEVER-BE-STORED</p>]]></content:encoded>
+  <media:content url="https://www.freightwaves.com/wp-content/uploads/2026/12/11/a.jpg?w=300&#038;h=300&#038;crop=1" />
+</item>
+<item>
+  <title>Same article, different URL form</title>
+  <link>https://www.freightwaves.com/news/fmcsa-new-rules</link>
+  <pubDate>Fri, 11 Dec 2026 21:16:02 +0000</pubDate>
+  <category><![CDATA[Trucking]]></category>
+  <description><![CDATA[<p>duplicate</p>]]></description>
+</item>
+<item>
+  <title>Global container volumes hit record TEUs at ocean ports</title>
+  <link>https://www.freightwaves.com/news/container-volumes</link>
+  <pubDate>Fri, 11 Dec 2026 20:00:00 +0000</pubDate>
+  <category><![CDATA[Maritime]]></category><category><![CDATA[Modes]]></category>
+  <description><![CDATA[<p>Ships and ports.</p>]]></description>
+</item>
+<item>
+  <title>Sponsored: Better days for truck drivers</title>
+  <link>https://www.freightwaves.com/news/sponsored-thing</link>
+  <pubDate>Fri, 11 Dec 2026 19:00:00 +0000</pubDate>
+  <category><![CDATA[Sponsored Insights]]></category><category><![CDATA[Truckload]]></category>
+  <description><![CDATA[<p>Ad.</p>]]></description>
+</item>
+<item>
+  <title>Diesel falls again as trucking fuel costs ease</title>
+  <link>https://www.freightwaves.com/news/diesel-falls</link>
+  <pubDate>Thu, 10 Dec 2026 10:00:00 +0000</pubDate>
+  <category><![CDATA[Trucking]]></category>
+  <description><![CDATA[<p>Retail diesel is down.</p>]]></description>
+  <media:content url="https://evil.example/tracker.jpg" />
+</item>
+<item>
+  <title>Trucking story with a bad date</title>
+  <link>https://www.freightwaves.com/news/bad-date</link>
+  <pubDate>not a date</pubDate>
+  <category><![CDATA[Trucking]]></category>
+</item>
+<item>
+  <title>Trucking story hosted elsewhere</title>
+  <link>https://evil.example/freightwaves.com/news/x</link>
+  <pubDate>Thu, 10 Dec 2026 09:00:00 +0000</pubDate>
+  <category><![CDATA[Trucking]]></category>
+</item>
+<item>
+  <title>Trucking story with a script link</title>
+  <link>javascript:alert(1)</link>
+  <pubDate>Thu, 10 Dec 2026 08:00:00 +0000</pubDate>
+  <category><![CDATA[Trucking]]></category>
+</item>
+<item>
+  <title>Trucking story dated far in the future</title>
+  <link>https://www.freightwaves.com/news/future</link>
+  <pubDate>Fri, 01 Jan 2027 08:00:00 +0000</pubDate>
+  <category><![CDATA[Trucking]]></category>
+</item>
+</channel></rss>

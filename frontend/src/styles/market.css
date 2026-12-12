@@ -1,0 +1,14 @@
+/* Additions for the live news ticker and diesel box. The original design (styles.css) is untouched. */
+.newsbar__via{flex:none;display:flex;align-items:center;padding:0 1rem;font-size:.75rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;color:var(--amber);text-decoration:none;border-right:1px solid var(--line-dark)}
+.newsbar__via:hover{text-decoration:underline}
+@media (max-width:519px){.newsbar__via{padding:0 .6rem;font-size:.65rem}}
+.newsbar__msg{padding:.8rem 1.6rem;font-size:.95rem;font-weight:600;color:var(--muted-inv);white-space:nowrap}
+
+.diesel__ph--live{border-style:solid;border-color:var(--line-dark)}
+.diesel__ph--live .big{margin-bottom:.35rem}
+.diesel__chg{display:block;font-weight:800;color:var(--text-inv);font-size:1rem}
+.diesel__date{display:block;margin-top:.2rem}
+.diesel__stale{display:block;margin-top:.6rem;padding:.5rem .6rem;border:1px solid rgba(255,184,28,.45);border-radius:8px;color:var(--amber);font-weight:700;font-size:.85rem}
+.diesel__spark{display:block;width:100%;height:46px;margin:.8rem 0 .2rem;color:var(--amber)}
+.diesel__fine{display:block;margin-top:.5rem;font-size:.8rem;line-height:1.4;font-weight:600}
+.diesel__fine a{color:var(--amber)}

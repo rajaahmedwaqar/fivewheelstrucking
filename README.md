@@ -41,6 +41,28 @@ Both forms (home: "Request My Load List", contact: "Send My Details") post to `P
 (`source` = `home` | `contact`). The server validates independently of the browser, discards honeypot hits, rate-limits
 (8 per IP per 15 min by default) and never reports success unless the row was stored.
 
+## Live news ticker + diesel price box (home page)
+
+Both are filled automatically from the database; nothing on the site is hard-coded sample data.
+
+- **News** - FreightWaves RSS (`https://www.freightwaves.com/feed`), synced daily. Only metadata is stored (title, link, a
+  short excerpt, real publication date); never the article text, and images are not imported. Articles are scored for
+  relevance to carriers/owner-operators (ocean, air, rail, parcel, sponsored items are dropped). The ticker shows one short
+  headline per item (no images, no dates); each links to the original article.
+- **Diesel** - U.S. EIA weekly *retail on-highway* diesel (series `EMD_EPD2D_PTE_NUS_DPG`, USD/gallon) plus five regional
+  averages, read from EIA's official history pages. History is kept forever (rows are never updated or deleted); the box shows
+  the price with its real observation date, the previous week and the change, and flags it as awaiting the next release
+  if it is more than 10 days old.
+- **Tables** - `backend/supabase/market_data.sql` (`trucking_news`, `diesel_prices`, `sync_runs`). Run it after `schema.sql`.
+- **API** - public: `GET /api/news`, `GET /api/diesel-prices/latest`, `GET /api/diesel-prices/history`.
+  Internal: `POST /api/internal/sync-market-data` (header `Authorization: Bearer <SYNC_SECRET>`; optional body `{"only":"news"|"diesel"}`).
+- **Schedule** - `.github/workflows/sync-market-data.yml` calls that endpoint every day at 17:30 UTC (news refreshes daily;
+  the diesel check finds a new EIA week shortly after its Tuesday ~10:00 ET release, and is a no-op on other days); it can
+  also be run by hand (Actions -> Run workflow).
+  Set these in GitHub -> Settings -> Secrets and variables -> Actions: `SYNC_API_URL` (backend base URL) and `SYNC_SECRET`
+  (same value as the backend's `SYNC_SECRET`).
+- If a source is down, the previous data keeps being served; a failed run is logged in `sync_runs` and turns the workflow red.
+
 ## Tests
 
 `cd backend && npm test` - validation, honeypot, error handling (no database needed).

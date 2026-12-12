@@ -1,4 +1,6 @@
 import Page from '../components/Page.jsx'
+import NewsTicker from '../components/NewsTicker.jsx'
+import DieselBox from '../components/DieselBox.jsx'
 import { Link } from 'react-router-dom'
 import LeadForm from '../forms/LeadForm.jsx'
 import { useVideoModal } from '../hooks/useVideoModal.js'
@@ -615,31 +617,7 @@ export default function Home() {
 </section>
 <section className="sec sec--angle s-paper" id="news" aria-labelledby="blog-h">
 <div className="container">
-<div className="newsbar reveal" role="region" aria-label="Live trucking news">
-<div className="newsbar__label">
-<i aria-hidden="true">
-</i>Live news</div>
-<div className="newsbar__view">
-<div className="newsbar__track">
-<div className="newsbar__group">
-<a href="#" data-placeholder="news-1">[Live headline 1: trucking news feed goes here]</a>
-<a href="#" data-placeholder="news-2">[Live headline 2: trucking news feed goes here]</a>
-<a href="#" data-placeholder="news-3">[Live headline 3: trucking news feed goes here]</a>
-<a href="#" data-placeholder="news-4">[Live headline 4: trucking news feed goes here]</a>
-<a href="#" data-placeholder="news-5">[Live headline 5: trucking news feed goes here]</a>
-<a href="#" data-placeholder="news-6">[Live headline 6: trucking news feed goes here]</a>
-</div>
-<div className="newsbar__group" aria-hidden="true">
-<a tabIndex="-1" href="#" data-placeholder="news-1">[Live headline 1: trucking news feed goes here]</a>
-<a tabIndex="-1" href="#" data-placeholder="news-2">[Live headline 2: trucking news feed goes here]</a>
-<a tabIndex="-1" href="#" data-placeholder="news-3">[Live headline 3: trucking news feed goes here]</a>
-<a tabIndex="-1" href="#" data-placeholder="news-4">[Live headline 4: trucking news feed goes here]</a>
-<a tabIndex="-1" href="#" data-placeholder="news-5">[Live headline 5: trucking news feed goes here]</a>
-<a tabIndex="-1" href="#" data-placeholder="news-6">[Live headline 6: trucking news feed goes here]</a>
-</div>
-</div>
-</div>
-</div>
+<NewsTicker />
 <div className="sec-head">
 <p className="eyebrow">From the blog</p>
 <h2 id="blog-h">Road-tested <span className="u-red">know-how</span>
@@ -682,14 +660,7 @@ export default function Home() {
 <p className="muted" style={{ "margin": "0", "fontSize": ".95rem" }}>When chasing the spot market pays off, and when it does not.</p>
 </div>
 </article>
-<aside className="diesel reveal" style={{ "--i": "3" }} aria-label="Diesel price">
-<h3>Diesel price</h3>
-<p className="muted" style={{ "margin": "0" }}>U.S. national average, per gallon</p>
-<div className="diesel__ph">
-<span className="big" data-placeholder="diesel-price">$0.00</span>[Live diesel price goes here]<br />
-<span data-placeholder="diesel-change">+0.00 vs last week</span> &middot; <span data-placeholder="diesel-date">Updated: date</span>
-</div>
-</aside>
+<DieselBox />
 </div>
 <p style={{ "marginTop": "2rem" }}>
 <Link to="/blog" className="link-arrow">All articles <svg className="icon " aria-hidden="true" focusable="false">

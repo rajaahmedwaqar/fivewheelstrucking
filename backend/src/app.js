@@ -5,11 +5,21 @@ import cors from 'cors'
 import helmet from 'helmet'
 import { createLeadsController } from './controllers/leadsController.js'
 import { createLeadsRouter } from './routes/leads.js'
+import { createMarketController } from './controllers/marketController.js'
+import { createInternalRouter, createPublicMarketRouter } from './routes/market.js'
 import * as defaultLeadsService from './services/leadsService.js'
+import * as defaultNewsService from './services/newsService.js'
+import * as defaultDieselService from './services/dieselService.js'
+import * as defaultSyncService from './services/syncService.js'
 import { errorHandler, notFound } from './middleware/errorHandler.js'
 
 // leadsService is injectable so tests can run without a database.
-export function createApp({ leadsService = defaultLeadsService } = {}) {
+export function createApp({
+  leadsService = defaultLeadsService,
+  newsService = defaultNewsService,
+  dieselService = defaultDieselService,
+  syncService = defaultSyncService,
+} = {}) {
   const app = express()
 
   // Set TRUST_PROXY=1 when deployed behind a reverse proxy so rate limiting sees real visitor IPs.
@@ -28,6 +38,10 @@ export function createApp({ leadsService = defaultLeadsService } = {}) {
 
   app.get('/api/health', (req, res) => res.json({ ok: true }))
   app.use('/api/leads', createLeadsRouter(createLeadsController({ leadsService })))
+
+  const market = createMarketController({ newsService, dieselService, syncService })
+  app.use('/api/internal', createInternalRouter(market)) // POST sync (secret required)
+  app.use('/api', createPublicMarketRouter(market)) // GET news + diesel (read-only)
 
   app.use('/api', notFound)
 

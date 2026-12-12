@@ -1,0 +1,75 @@
+name: Sync market data (trucking news + diesel prices)
+
+# Calls the protected backend endpoint that refreshes the FreightWaves news and the EIA weekly diesel prices.
+# Required repository secrets (Settings -> Secrets and variables -> Actions):
+#   SYNC_API_URL  the deployed backend base URL, e.g. https://fivewheels-api.onrender.com  (no trailing slash)
+#   SYNC_SECRET   must equal the SYNC_SECRET set on the backend (never put it in frontend code)
+
+on:
+  schedule:
+    # Every day at 17:30 UTC (12:30 PM EST / 1:30 PM EDT).
+    # News: refreshed daily from the FreightWaves feed.
+    # Diesel: EIA publishes on Tuesdays around 10:00 AM Eastern (14:00-15:00 UTC); a daily check picks the new week up
+    # shortly after the release, and also catches holiday weeks when EIA publishes a day late. On the other days it finds
+    # nothing new and changes nothing (the database ignores duplicates), so the price stays at its real EIA date.
+    - cron: '30 17 * * *'
+  workflow_dispatch:
+    inputs:
+      only:
+        description: 'Sync only one source (leave empty for both)'
+        type: choice
+        required: false
+        default: ''
+        options: ['', news, diesel]
+
+# GitHub may start scheduled runs several minutes late (or skip one under heavy load): the sync is idempotent,
+# so a late or repeated run is harmless. Never run two at once.
+concurrency:
+  group: sync-market-data
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Call the sync endpoint
+        env:
+          SYNC_API_URL: ${{ secrets.SYNC_API_URL }}
+          SYNC_SECRET: ${{ secrets.SYNC_SECRET }}
+          ONLY: ${{ inputs.only }}
+        run: |
+          set -euo pipefail
+          if [ -z "${SYNC_API_URL:-}" ] || [ -z "${SYNC_SECRET:-}" ]; then
+            echo "::error::Repository secrets SYNC_API_URL and SYNC_SECRET must both be set."
+            exit 1
+          fi
+          body='{}'
+          if [ -n "${ONLY:-}" ]; then body="{\"only\":\"${ONLY}\"}"; fi
+
+          # A sleeping free-tier host (e.g. Render) can take ~1 minute to wake: allow time and retry transient
+          # failures (timeouts, 502/503/504). Retrying is safe because the sync never duplicates data.
+          status=$(curl -sS -o response.json -w '%{http_code}' \
+            --max-time 180 --retry 3 --retry-delay 30 --retry-connrefused \
+            -X POST "${SYNC_API_URL%/}/api/internal/sync-market-data" \
+            -H "Authorization: Bearer ${SYNC_SECRET}" \
+            -H 'Content-Type: application/json' \
+            -d "$body" || echo "000")
+
+          echo "HTTP ${status}"
+          # The response only contains counts and error text; it never contains credentials.
+          cat response.json 2>/dev/null || true
+          echo
+          {
+            echo "### Market data sync"
+            echo "HTTP status: \`${status}\`"
+            echo '```json'
+            cat response.json 2>/dev/null || true
+            echo
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          # Anything other than 200 (a source failed, auth failed, host down) turns the run red.
+          [ "${status}" = "200" ]

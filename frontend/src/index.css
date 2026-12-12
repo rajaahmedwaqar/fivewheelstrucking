@@ -4,6 +4,7 @@
 @import "tailwindcss/utilities.css" layer(utilities);
 /* The original design, unchanged. */
 @import "./styles/styles.css";
+@import "./styles/market.css";
 
 /* Brand tokens exposed to Tailwind (same values as the :root tokens in styles.css). */
 @theme {
