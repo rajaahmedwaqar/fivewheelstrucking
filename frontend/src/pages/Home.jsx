@@ -383,8 +383,7 @@ export default function Home() {
 <p className="lead">You pay a percentage of gross on the loads we book. No setup fees. No contract.</p>
 </div>
 <div className="price-wrap reveal">
-<table className="price" id="table">
-<caption>Dispatch fee as a percentage of gross on loads we book.</caption>
+<table className="price" id="table" aria-labelledby="price-h">
 <thead>
 <tr>
 <th scope="col">Equipment</th>

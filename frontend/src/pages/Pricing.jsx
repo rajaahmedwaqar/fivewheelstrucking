@@ -33,8 +33,7 @@ export default function Pricing() {
 <h2 id="pt-h" className="sr">Pricing by equipment</h2>
 <p className="lead" style={{ "marginBottom": "1.6rem" }}>Our fee is a percentage of the gross on each load we book.</p>
 <div className="price-wrap reveal">
-<table className="price" id="table">
-<caption>Our fee is a percentage of the gross on each load we book.</caption>
+<table className="price" id="table" aria-labelledby="pt-h">
 <thead>
 <tr>
 <th scope="col">Equipment</th>
