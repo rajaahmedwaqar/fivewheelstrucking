@@ -16,21 +16,21 @@ Requires Node 22+ (developed on Node 24).
 2. **Backend env** - `cp backend/.env.example backend/.env`, then set:
    - `SUPABASE_URL` - Project Settings -> API
    - `SUPABASE_SERVICE_ROLE_KEY` - the **secret** key (`sb_secret_...` or legacy `service_role`). Never the publishable/anon key, never in frontend code, never committed.
-3. **Install** - `npm install` in both `frontend/` and `backend/`.
+3. **Install** - from the project root: `npm run install:all` (installs root, frontend and backend).
 
-## Develop
-
-```
-cd backend  && npm run dev     # API on http://localhost:3001
-cd frontend && npm run dev     # site on http://localhost:5173 (proxies /api to the backend)
-```
-
-## Production
+## Run locally (from the project root)
 
 ```
-cd frontend && npm run build
-cd backend  && SERVE_FRONTEND=1 npm start    # one server: site + API on PORT (default 3001)
+npm run dev     # API on http://localhost:3001 + site on http://localhost:5173 (hot reload; open :5173)
+npm run prod    # builds the frontend, then serves site + API together on http://localhost:3001
 ```
+
+Also: `npm test` (backend tests), `npm run lint`, `npm run build`. Stop either server with Ctrl+C.
+
+## Production hosting
+
+Build the frontend (`npm run build`), then start the backend with `npm run start:prod --prefix backend`
+(or set `SERVE_FRONTEND=1` and `npm start` there): one server for the site and the API on `PORT` (default 3001).
 
 Set `FRONTEND_ORIGIN` (CORS) to your site's origin if the frontend is hosted separately, and build the frontend with `VITE_API_URL` pointing at the API.
 Set `TRUST_PROXY=1` when running behind a reverse proxy so rate limiting sees real visitor IPs.

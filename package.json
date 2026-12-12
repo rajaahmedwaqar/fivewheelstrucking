@@ -1,0 +1,17 @@
+{
+  "name": "fivewheels",
+  "version": "1.0.0",
+  "private": true,
+  "description": "FiveWheels trucking dispatch website: React frontend + Express API + Supabase",
+  "scripts": {
+    "install:all": "npm install --prefix frontend && npm install --prefix backend && npm install",
+    "dev": "concurrently -k -n api,web -c blue,green \"npm run dev --prefix backend\" \"npm run dev --prefix frontend\"",
+    "build": "npm run build --prefix frontend",
+    "prod": "npm run build --prefix frontend && npm run start:prod --prefix backend",
+    "test": "npm test --prefix backend",
+    "lint": "npm run lint --prefix frontend"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.0"
+  }
+}
