@@ -14,12 +14,28 @@ export default function useSiteEffects(pathname) {
     if (v) {
       const conn = navigator.connection || {}
       if (window.matchMedia('(min-width:768px)').matches && !reduce && !conn.saveData) {
-        $$('source[data-src]', v).forEach((s) => { s.src = s.getAttribute('data-src') })
-        v.load()
+        // Start the video only once the page has finished loading and the browser is idle,
+        // so downloading and decoding it never competes with hydration or the first paint.
         const onPlaying = () => v.classList.add('is-playing')
-        v.addEventListener('playing', onPlaying)
-        v.play()?.catch(() => {})
-        cleanups.push(() => v.removeEventListener('playing', onPlaying))
+        const start = () => {
+          $$('source[data-src]', v).forEach((s) => { s.src = s.getAttribute('data-src') })
+          v.load()
+          v.addEventListener('playing', onPlaying)
+          v.play()?.catch(() => {})
+        }
+        let idle, timer
+        const schedule = () => {
+          if ('requestIdleCallback' in window) idle = window.requestIdleCallback(start, { timeout: 2500 })
+          else timer = window.setTimeout(start, 600)
+        }
+        if (document.readyState === 'complete') schedule()
+        else window.addEventListener('load', schedule, { once: true })
+        cleanups.push(() => {
+          window.removeEventListener('load', schedule)
+          if (idle) window.cancelIdleCallback(idle)
+          clearTimeout(timer)
+          v.removeEventListener('playing', onPlaying)
+        })
       }
     }
 
