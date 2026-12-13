@@ -118,7 +118,7 @@ export default function LeadForm({ variant }) {
       </div>
       <div className="frow">
         {field('trucks', 'Number of trucks', { required: true, type: 'number', min: 1, max: 500, inputMode: 'numeric' })}
-        {field('lanes', 'Preferred lanes', { type: 'text', placeholder: 'e.g., Texas to the Southeast', maxLength: 200 })}
+        {field('lanes', 'Preferred lanes', { type: 'text', placeholder: 'e.g., TX to Southeast', maxLength: 200 })}
       </div>
       {v.message && field('message', 'Anything else we should know?', {})}
       {/* Honeypot: invisible to people, bots fill it in. The server discards those submissions. */}

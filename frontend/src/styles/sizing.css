@@ -25,3 +25,13 @@
 .stat__num { font-size: clamp(2.4rem, 5vw, 3.6rem); }
 .qa-big { font-size: clamp(1.7rem, 3vw, 2.4rem); }
 .prose h2 { font-size: clamp(1.6rem, 2.6vw, 2.1rem); }
+
+/* Touch ergonomics: on phones/tablets (and any touch screen) buttons are at least 44px tall and small text links get
+   an invisible 44px-high hit area. Nothing changes visually; desktop with a mouse is untouched. */
+@media (max-width: 820px), (pointer: coarse) {
+  .btn { min-height: 44px; }
+  .link-arrow, .crumbs a, .site-footer li a, .site-footer address a, .site-footer .legal a { position: relative; }
+  .link-arrow::before, .crumbs a::before, .site-footer li a::before, .site-footer address a::before, .site-footer .legal a::before {
+    content: ""; position: absolute; inset: -10px -6px;
+  }
+}

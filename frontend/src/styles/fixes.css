@@ -1,0 +1,15 @@
+/* UI/UX fixes found in the site audit. Loads last; each rule is independent, so any one can be deleted. */
+
+/* The header never stayed on screen while scrolling: .site-header was sticky inside #site-header, which is only as tall
+   as the header itself, so there was nowhere for it to stick. Make the wrapper the sticky element. */
+#site-header { position: sticky; top: 0; z-index: 100; }
+#site-header .site-header { position: static; background: var(--ink); } /* solid, so page text no longer ghosts through it */
+
+/* Video cards are <button>s, which centre their content vertically; cards with shorter text got a gap above the
+   thumbnail, so thumbnails sat at different heights. Pin the content to the top. */
+.vcard { display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch; }
+
+/* "How it works": step headings wrap to one or two lines, which pushed the body text to different heights. */
+@media (min-width: 900px) {
+  .steps:not(.steps--3) .step h3 { min-height: 2.2em; }
+}

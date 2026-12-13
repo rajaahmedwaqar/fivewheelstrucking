@@ -20,10 +20,10 @@
    adds no horizontal scroll. */
 .hero { overflow: visible; }
 .hero__media { overflow: hidden; }
-.hero .marquee { transform: skewY(-.9deg); left: 0; right: 0; bottom: -1.1rem; }
-.hero .marquee__track { padding-block: .38rem; }
-.hero .marquee span { font-size: 1.05rem; padding-inline: .9rem; gap: 1.6rem; }
-.hero .marquee span::after { width: 8px; height: 8px; }
+.hero .marquee { transform: skewY(-1.5deg); left: 0; right: 0; bottom: -1.1rem; }
+.hero .marquee__track { padding-block: .8rem; }
+.hero .marquee span { font-size: 1.45rem; padding-inline: 1rem; gap: 2rem; }
+.hero .marquee span::after { width: 11px; height: 11px; }
 @media (prefers-reduced-motion: reduce) { .hero .marquee { transform: none; } }
 
 /* ---------- 3. Hero stage ---------- */
