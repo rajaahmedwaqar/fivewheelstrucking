@@ -28,3 +28,6 @@
 }
 .header-cta .btn{white-space:nowrap}
 @media (max-width:479px){.header-cta .btn{display:none}}
+
+/* Amber badges (Pricing hero): the check icon was amber on amber and invisible. */
+.badge[style*="var(--amber)"] .icon{color:var(--ink)}
