@@ -11,7 +11,7 @@ export default function Footer() {
       <div className="container">
         <div className="footer-grid">
           <div className="about">
-            <img src="/assets/logo-crop.jpg" width="210" height="56" alt="FiveWheels Trucking" loading="lazy" />
+            <img src="/assets/logo-crop-420.jpg" width="210" height="56" alt="FiveWheels Trucking" loading="lazy" />
             <p style={{ ...muted, maxWidth: '34ch', fontSize: '.95rem' }}>Truck dispatch for owner-operators and small fleets.</p>
             <address>
               <strong>FiveWheels Trucking</strong><br />
@@ -29,7 +29,7 @@ export default function Footer() {
             </div>
           </div>
           <div>
-            <h4>Services</h4>
+            <h3 className="footer-title">Services</h3>
             <ul>
               <li><Link to="/services#load-search">Load search</Link></li>
               <li><Link to="/services#rates">Rate negotiation</Link></li>
@@ -40,7 +40,7 @@ export default function Footer() {
             </ul>
           </div>
           <div>
-            <h4>Regions</h4>
+            <h3 className="footer-title">Regions</h3>
             <ul>
               <li><Link to="/areas-we-serve#northeast">Northeast</Link></li>
               <li><Link to="/areas-we-serve#midwest">Midwest</Link></li>
@@ -50,18 +50,19 @@ export default function Footer() {
             </ul>
           </div>
           <div>
-            <h4>Company</h4>
+            <h3 className="footer-title">Company</h3>
             <ul>
               <li><Link to="/about">About</Link></li>
               <li><Link to="/how-it-works">How it works</Link></li>
               <li><Link to="/driver-stories">Driver stories</Link></li>
               <li><Link to="/blog">Blog</Link></li>
+              <li><Link to="/truck-dispatch-guide">Truck dispatch guide</Link></li>
               <li><Link to="/faq">FAQ</Link></li>
               <li><Link to="/contact">Contact</Link></li>
             </ul>
           </div>
           <div>
-            <h4>Legal</h4>
+            <h3 className="footer-title">Legal</h3>
             <ul>
               <li><Link to="/privacy">Privacy policy</Link></li>
               <li><Link to="/terms">Terms of service</Link></li>
@@ -70,7 +71,7 @@ export default function Footer() {
           </div>
         </div>
         <div className="legal">
-          <span>&copy; {YEAR} FiveWheels Trucking. All rights reserved.</span>
+          <span suppressHydrationWarning>&copy; {YEAR} FiveWheels Trucking. All rights reserved.</span>
           <nav aria-label="Legal"><Link to="/privacy">Privacy</Link><Link to="/terms">Terms</Link></nav>
         </div>
         <p className="disclaimer">FiveWheels Trucking is a dispatch service. We are not a motor carrier or a freight broker, and we do not haul freight. Carriers keep their own operating authority and make the final decision on every load.</p>

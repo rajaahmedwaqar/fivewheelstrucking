@@ -4,8 +4,9 @@ import { Link } from 'react-router-dom'
 export default function Blog() {
   return (
     <Page
-      title="Blog: Dispatch & Trucking Tips | FiveWheels Trucking"
+      title="Trucking & Dispatch Tips for Owner-Operators | FiveWheels Blog"
       description="Practical advice for owner-operators and small fleets on rates, paperwork, broker vetting, detention pay and more."
+      crumbs={[['Blog','/blog']]}
     >
  <section className="page-hero">
 <div className="container">
@@ -29,7 +30,7 @@ export default function Blog() {
 <div className="post-card__body">
 <time>Dec 4, 2026</time>
 <h3>
-<Link to="/blog-post-sample">How to read a rate confirmation before you sign it</Link>
+<Link to="/blog/how-to-read-a-rate-confirmation">How to read a rate confirmation before you sign it</Link>
 </h3>
 <p className="muted" style={{ "margin": "0", "fontSize": ".95rem" }}>The details that decide whether a load actually pays, checked line by line.</p>
 </div>

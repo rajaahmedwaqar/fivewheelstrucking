@@ -4,8 +4,9 @@ import { Link } from 'react-router-dom'
 export default function About() {
   return (
     <Page
-      title="About FiveWheels Trucking | Truck Dispatch Service"
+      title="About FiveWheels: A Dispatch Service That Works for Carriers"
       description="FiveWheels Trucking is a dispatch service for owner-operators and small fleets. We find loads, negotiate rates and handle the back office. We do not haul freight."
+      crumbs={[['About','/about']]}
     >
  <section className="page-hero">
 <div className="container">

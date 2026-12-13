@@ -1,6 +1,7 @@
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import express from 'express'
+import compression from 'compression'
 import cors from 'cors'
 import helmet from 'helmet'
 import { createLeadsController } from './controllers/leadsController.js'
@@ -12,6 +13,7 @@ import * as defaultNewsService from './services/newsService.js'
 import * as defaultDieselService from './services/dieselService.js'
 import * as defaultSyncService from './services/syncService.js'
 import { errorHandler, notFound } from './middleware/errorHandler.js'
+import { createFrontendHandler } from './middleware/frontend.js'
 
 // leadsService is injectable so tests can run without a database.
 export function createApp({
@@ -19,6 +21,7 @@ export function createApp({
   newsService = defaultNewsService,
   dieselService = defaultDieselService,
   syncService = defaultSyncService,
+  frontendDist = null, // tests pass a folder; in production SERVE_FRONTEND=1 uses ../frontend/dist
 } = {}) {
   const app = express()
 
@@ -36,6 +39,9 @@ export function createApp({
   app.use(cors({ origin: origins, methods: ['POST', 'GET'] }))
   app.use(express.json({ limit: '16kb' }))
 
+  // The API is for the website, not for search results.
+  app.use('/api', (req, res, next) => { res.set('X-Robots-Tag', 'noindex, nofollow'); next() })
+
   app.get('/api/health', (req, res) => res.json({ ok: true }))
   app.use('/api/leads', createLeadsRouter(createLeadsController({ leadsService })))
 
@@ -45,11 +51,10 @@ export function createApp({
 
   app.use('/api', notFound)
 
-  // Production: serve the built React app from this server (SERVE_FRONTEND=1), with a fallback so deep links like /contact work.
-  if (process.env.SERVE_FRONTEND) {
-    const dist = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../frontend/dist')
-    app.use(express.static(dist))
-    app.use((req, res, next) => (req.method === 'GET' ? res.sendFile(path.join(dist, 'index.html')) : next()))
+  // Production: serve the prerendered site from this server (SERVE_FRONTEND=1), with search-engine-friendly URLs.
+  if (frontendDist || process.env.SERVE_FRONTEND) {
+    app.use(compression()) // gzip/deflate for HTML, JS, CSS and JSON: the site is ~4x smaller on the wire
+    app.use(createFrontendHandler(frontendDist || path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../frontend/dist')))
   }
 
   app.use(notFound)

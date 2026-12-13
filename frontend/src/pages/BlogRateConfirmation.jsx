@@ -1,33 +1,15 @@
 import Page from '../components/Page.jsx'
+import { articleNode } from '../seo/schema.js'
 import { Link } from 'react-router-dom'
 
-export default function BlogPostSample() {
+export default function BlogRateConfirmation() {
   return (
     <Page
-      title="How to read a rate confirmation before you sign it | FiveWheels Trucking"
+      title="How to Read a Rate Confirmation Before You Sign | FiveWheels"
       description="A line-by-line check of the rate confirmation: rate, accessorials, detention, payment terms and the clauses that cost carriers money."
-      jsonLd={[
-        {
-          "@context": "https://schema.org",
-          "@type": "BlogPosting",
-          "headline": "How to read a rate confirmation before you sign it",
-          "datePublished": "2026-12-04",
-          "author": {
-            "@type": "Organization",
-            "name": "FiveWheels Trucking"
-          },
-          "publisher": {
-            "@type": "Organization",
-            "name": "FiveWheels Trucking",
-            "logo": {
-              "@type": "ImageObject",
-              "url": "https://www.fivewheelstrucking.example/assets/logo.jpeg"
-            }
-          },
-          "image": "https://www.fivewheelstrucking.example/assets/og-image.jpg",
-          "mainEntityOfPage": "https://www.fivewheelstrucking.example/blog-post-sample.html"
-        }
-      ]}
+      crumbs={[['Blog','/blog'],['Rate confirmations','/blog/how-to-read-a-rate-confirmation']]}
+      ogType="article"
+      jsonLd={[articleNode({ path: '/blog/how-to-read-a-rate-confirmation', headline: 'How to read a rate confirmation before you sign it', description: 'A line-by-line check of the rate confirmation: rate, accessorials, detention, payment terms and the clauses that cost carriers money.', datePublished: '2026-12-04' })]}
     >
  <section className="page-hero">
 <div className="container">

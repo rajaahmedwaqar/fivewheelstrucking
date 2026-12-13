@@ -1,5 +1,6 @@
 /* Tailwind is loaded WITHOUT its preflight reset: the original design ships its own
    reset and base styles (styles.css), and the visual design must not change. */
+@import "./styles/fonts.css";
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities);
 /* The original design, unchanged. */

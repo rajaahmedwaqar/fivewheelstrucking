@@ -29,11 +29,17 @@ Also: `npm test` (backend tests), `npm run lint`, `npm run build`. Stop either s
 
 ## Production hosting
 
-Build the frontend (`npm run build`), then start the backend with `npm run start:prod --prefix backend`
+Build the frontend with your real address (`VITE_SITE_URL=https://your-domain npm run build`; see **SEO.md**), then start the backend with `npm run start:prod --prefix backend`
 (or set `SERVE_FRONTEND=1` and `npm start` there): one server for the site and the API on `PORT` (default 3001).
 
 Set `FRONTEND_ORIGIN` (CORS) to your site's origin if the frontend is hosted separately, and build the frontend with `VITE_API_URL` pointing at the API.
 Set `TRUST_PROXY=1` when running behind a reverse proxy so rate limiting sees real visitor IPs.
+
+## SEO and AI search
+
+Every public page is prerendered to static HTML at build time, with unique titles/descriptions, canonical URLs, Open Graph tags, JSON-LD, `sitemap.xml`, `robots.txt` and `llms.txt`.
+Production URLs are clean (301 from `/about/`, `/about.html`; real 404 page). **Read SEO.md** for the keyword strategy, the placeholders that must be
+fixed before launch, and the Search Console / Bing / analytics steps you need to do yourself.
 
 ## Forms
 
@@ -65,7 +71,7 @@ Both are filled automatically from the database; nothing on the site is hard-cod
 
 ## Tests
 
-`cd backend && npm test` - validation, honeypot, error handling (no database needed).
+`cd backend && npm test` - validation, honeypot, error handling, and the production URL rules (301s, 404, noindex, caching); no database needed.
 
 ## Placeholders to replace (from the original design)
 

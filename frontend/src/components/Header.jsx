@@ -8,7 +8,7 @@ export default function Header() {
   // The menu is open only for the route it was opened on, so navigating closes it without an effect.
   const [openAt, setOpenAt] = useState(null)
   const open = openAt === pathname
-  const section = pathname.startsWith('/blog-') ? '/blog' : pathname
+  const section = pathname.startsWith('/blog/') ? '/blog' : pathname
 
   // Close the mobile menu on Escape and when the desktop breakpoint is reached.
   useEffect(() => {
@@ -34,7 +34,7 @@ export default function Header() {
       <div className="site-header">
         <div className="container">
           <Link className="brand" to="/" aria-label="FiveWheels Trucking — home">
-            <img src="/assets/logo-crop.jpg" width="190" height="50" alt="FiveWheels Trucking" />
+            <img src="/assets/logo-crop-420.jpg" width="190" height="50" alt="FiveWheels Trucking" />
           </Link>
           <nav className="nav" aria-label="Primary">{links}</nav>
           <div className="header-cta">

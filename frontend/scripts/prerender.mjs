@@ -1,0 +1,127 @@
+// Static prerender. Runs after `vite build` and `vite build --ssr`:
+//   1. renders every route in src/seo/routes.js to HTML (so crawlers get real content and metadata without running JS),
+//   2. writes one file per page (about -> dist/about.html, blog/x -> dist/blog/x.html) plus dist/404.html,
+//   3. generates sitemap.xml, robots.txt and llms.txt for the configured site URL,
+//   4. fails the build on missing/duplicate titles or descriptions, a wrong number of <h1>, or a missing page.
+// The React app then hydrates the prerendered HTML in the browser (src/main.jsx).
+import fs from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath, pathToFileURL } from 'node:url'
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
+const dist = path.join(root, 'dist')
+const ssrEntry = path.join(root, 'dist-ssr', 'entry-server.js')
+if (!fs.existsSync(path.join(dist, 'index.html')) || !fs.existsSync(ssrEntry)) {
+  console.error('prerender: run `vite build` and `vite build --ssr src/entry-server.jsx --outDir dist-ssr` first (npm run build does both).')
+  process.exit(1)
+}
+
+const { render, headHtml, ROUTES, SITE_URL, SITE_URL_IS_PLACEHOLDER } = await import(pathToFileURL(ssrEntry).href)
+const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8')
+
+const problems = []
+const seen = { title: new Map(), description: new Map() }
+const written = []
+
+// Site-verification meta tags are only emitted when the owner supplies the real token from Search Console / Bing.
+const verification = [
+  process.env.GOOGLE_SITE_VERIFICATION && `<meta name="google-site-verification" content="${process.env.GOOGLE_SITE_VERIFICATION}">`,
+  process.env.BING_SITE_VERIFICATION && `<meta name="msvalidate.01" content="${process.env.BING_SITE_VERIFICATION}">`,
+].filter(Boolean)
+
+function buildPage(html, meta) {
+  let out = template
+    .replace(/<title>[\s\S]*?<\/title>\s*/i, '')
+    .replace(/<meta name="description"[^>]*>\s*/i, '')
+  const head = [
+    headHtml(meta),
+    ...verification,
+    // Without JavaScript the scroll-reveal animation would leave sections invisible, so show everything.
+    '<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>',
+  ]
+  if (meta.path === '/') head.push('<link rel="preload" as="image" type="image/webp" imagesrcset="/assets/hero-poster-640.webp 640w, /assets/hero-poster.webp 1280w" imagesizes="100vw" media="(max-width: 767px)" fetchpriority="high">')
+  out = out.replace('</head>', `    ${head.join('\n    ')}\n  </head>`)
+  if (!out.includes('<div id="root"></div>')) throw new Error('index.html template has no empty <div id="root"></div>')
+  return out.replace('<div id="root"></div>', `<div id="root">${html}</div>`)
+}
+
+function write(file, content) {
+  const target = path.join(dist, file)
+  fs.mkdirSync(path.dirname(target), { recursive: true })
+  fs.writeFileSync(target, content)
+  written.push(file)
+}
+
+const indexable = []
+for (const { path: route, priority } of ROUTES) {
+  const { html, meta } = render(route)
+  if (!meta) { problems.push(`${route}: the page did not declare <Page> metadata`); continue }
+  const h1 = (html.match(/<h1[\s>]/g) || []).length
+  if (h1 !== 1) problems.push(`${route}: expected exactly one <h1>, found ${h1}`)
+  if (meta.path !== route) problems.push(`${route}: canonical path is ${meta.path}`)
+  if (meta.title.length > 70) problems.push(`${route}: title is ${meta.title.length} characters (keep it under about 60-70)`)
+  if (meta.description.length < 70 || meta.description.length > 165) problems.push(`${route}: description is ${meta.description.length} characters (aim for 70-160)`)
+  for (const k of ['title', 'description']) {
+    if (seen[k].has(meta[k])) problems.push(`${route}: duplicate ${k} (also used by ${seen[k].get(meta[k])})`)
+    seen[k].set(meta[k], route)
+  }
+  write(route === '/' ? 'index.html' : `${route.slice(1)}.html`, buildPage(html, meta))
+  if (!meta.noindex) indexable.push({ route, priority })
+}
+
+// 404 page (served with a real 404 status by the host / Express).
+{
+  const { html, meta } = render('/__not-found__')
+  if (!meta?.noindex) problems.push('404 page must be noindex')
+  write('404.html', buildPage(html, meta))
+}
+
+// Sitemap: indexable pages only.
+const urlOf = (r) => SITE_URL + (r === '/' ? '/' : r)
+write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${indexable.map(({ route, priority }) => `  <url>\n    <loc>${urlOf(route)}</loc>\n    <priority>${priority.toFixed(1)}</priority>\n  </url>`).join('\n')}
+</urlset>
+`)
+
+// robots.txt: everything public is open to all crawlers, including search and AI-search crawlers (GPTBot, OAI-SearchBot,
+// PerplexityBot, Google-Extended, ClaudeBot and others are not blocked). Only the API is excluded.
+write('robots.txt', `User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: ${SITE_URL}/sitemap.xml
+`)
+
+// llms.txt: a short plain-text summary of the site for AI tools. It is a convention, not a ranking or citation guarantee.
+write('llms.txt', `# FiveWheels Trucking
+
+> FiveWheels Trucking is a truck dispatch service for owner-operators, small fleets and new motor carrier authorities. We find loads, negotiate rates, vet brokers and handle paperwork and invoicing. Carriers keep their own authority and approve every load. FiveWheels is not a motor carrier or a freight broker and does not haul freight.
+
+## About the service
+- Customers: owner-operators, small fleets (roughly two to twenty trucks) and new authorities.
+- Equipment: dry van, reefer, flatbed, hotshot, box truck and power only.
+- Coverage: carriers across the contiguous United States (Northeast, Midwest, South and West).
+- Pricing: a percentage of the gross on loads we book, set by equipment type. No setup fees and no long-term contract.
+
+## Key pages
+- [Truck dispatch services](${SITE_URL}/services): what a dispatcher handles for you.
+- [Pricing](${SITE_URL}/pricing): percentage-of-gross fees by equipment type.
+- [How it works](${SITE_URL}/how-it-works): carrier setup in four steps.
+- [What is truck dispatch? A guide for owner-operators](${SITE_URL}/truck-dispatch-guide): how dispatching works, dispatch vs. freight broker, what to look for.
+- [FAQ](${SITE_URL}/faq): cost, contracts, authority, new MCs, paperwork, detention and TONU.
+- [Areas we serve](${SITE_URL}/areas-we-serve): regions and popular lanes.
+- [Contact](${SITE_URL}/contact): talk to a dispatcher.
+`)
+
+// List of clean page paths, so the Express server can serve them without a ".html" and answer anything else with 404.
+write('routes.json', JSON.stringify(ROUTES.map((r) => r.path)))
+
+if (SITE_URL_IS_PLACEHOLDER) {
+  console.warn(`\nprerender: WARNING - VITE_SITE_URL is not set, so canonical URLs, sitemap and Open Graph use the placeholder ${SITE_URL}.\n           Build with VITE_SITE_URL=https://your-real-domain before deploying.\n`)
+}
+if (problems.length) {
+  console.error('prerender: SEO checks failed:\n - ' + problems.join('\n - '))
+  process.exit(1)
+}
+console.log(`prerender: wrote ${written.length} files (${ROUTES.length} pages + 404, sitemap with ${indexable.length} URLs, robots.txt, llms.txt)`)

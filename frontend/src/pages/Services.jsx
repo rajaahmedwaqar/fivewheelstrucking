@@ -1,11 +1,14 @@
 import Page from '../components/Page.jsx'
+import { serviceNode } from '../seo/schema.js'
 import { Link } from 'react-router-dom'
 
 export default function Services() {
   return (
     <Page
-      title="Truck Dispatch Services | FiveWheels Trucking"
+      title="Truck Dispatch Services for Owner-Operators | FiveWheels"
       description="Load search, rate negotiation, broker vetting, paperwork and invoicing, detention and TONU follow-up, and 24/7 support for owner-operators and small fleets."
+      crumbs={[['Services','/services']]}
+      jsonLd={[serviceNode()]}
     >
  <section className="page-hero">
 <div className="container">

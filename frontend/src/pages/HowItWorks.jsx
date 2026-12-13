@@ -4,8 +4,9 @@ import { Link } from 'react-router-dom'
 export default function HowItWorks() {
   return (
     <Page
-      title="How It Works: Carrier Setup | FiveWheels Trucking"
+      title="How Truck Dispatch Works: Carrier Setup in 4 Steps | FiveWheels"
       description="Four steps from first call to first load. See what paperwork you need and how setup works for owner-operators, small fleets and new authorities."
+      crumbs={[['How it works','/how-it-works']]}
     >
  <section className="page-hero">
 <div className="container">

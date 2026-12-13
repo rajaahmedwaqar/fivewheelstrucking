@@ -1,0 +1,7 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/blog-post-sample", "destination": "/blog/how-to-read-a-rate-confirmation", "permanent": true }
+  ]
+}

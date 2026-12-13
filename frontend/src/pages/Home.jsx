@@ -1,4 +1,5 @@
 import Page from '../components/Page.jsx'
+import { homeGraph } from '../seo/schema.js'
 import NewsTicker from '../components/NewsTicker.jsx'
 import DieselBox from '../components/DieselBox.jsx'
 import { Link } from 'react-router-dom'
@@ -10,77 +11,16 @@ export default function Home() {
 
   return (
     <Page
-      title="FiveWheels Trucking | Truck Dispatch for Owner-Operators & Small Fleets"
+      title="Truck Dispatch for Owner-Operators & Small Fleets | FiveWheels"
       description="Truck dispatch for owner-operators and small fleets. We find the loads, negotiate rates and handle paperwork. You keep your authority and approve every load."
-      jsonLd={[
-        {
-          "@context": "https://schema.org",
-          "@graph": [
-            {
-              "@type": "LocalBusiness",
-              "@id": "https://www.fivewheelstrucking.example/#business",
-              "name": "FiveWheels Trucking",
-              "description": "Truck dispatch service for owner-operators and small fleets: load search, rate negotiation, broker vetting, paperwork and invoicing.",
-              "url": "https://www.fivewheelstrucking.example/",
-              "logo": "https://www.fivewheelstrucking.example/assets/logo.jpeg",
-              "image": "https://www.fivewheelstrucking.example/assets/og-image.jpg",
-              "telephone": "+1-800-555-0100",
-              "email": "dispatch@fivewheelstrucking.example",
-              "address": {
-                "@type": "PostalAddress",
-                "streetAddress": "123 Freight Way, Suite 100",
-                "addressLocality": "City",
-                "addressRegion": "ST",
-                "postalCode": "00000",
-                "addressCountry": "US"
-              },
-              "areaServed": {
-                "@type": "Country",
-                "name": "United States"
-              },
-              "openingHoursSpecification": [
-                {
-                  "@type": "OpeningHoursSpecification",
-                  "dayOfWeek": [
-                    "Monday",
-                    "Tuesday",
-                    "Wednesday",
-                    "Thursday",
-                    "Friday",
-                    "Saturday",
-                    "Sunday"
-                  ],
-                  "opens": "00:00",
-                  "closes": "23:59"
-                }
-              ],
-              "sameAs": []
-            },
-            {
-              "@type": "Service",
-              "@id": "https://www.fivewheelstrucking.example/#service",
-              "serviceType": "Truck dispatch",
-              "name": "Truck dispatch for owner-operators and small fleets",
-              "provider": {
-                "@id": "https://www.fivewheelstrucking.example/#business"
-              },
-              "areaServed": {
-                "@type": "Country",
-                "name": "United States"
-              },
-              "audience": {
-                "@type": "BusinessAudience",
-                "audienceType": "Owner-operators, small fleets and new motor carrier authorities"
-              },
-              "description": "Load search and booking, rate negotiation, broker vetting, paperwork and invoicing, detention and TONU follow-up, and 24/7 support. FiveWheels does not own trucks or haul freight."
-            }
-          ]
-        }
-      ]}
+      jsonLd={homeGraph()}
     >
  <section className="hero" aria-labelledby="hero-title">
 <div className="hero__media" aria-hidden="true">
+<picture>
+<source type="image/webp" srcSet="/assets/hero-poster-640.webp 640w, /assets/hero-poster.webp 1280w" sizes="100vw" />
 <img className="hero__poster" src="/assets/hero-poster.jpg" alt="" width="1280" height="720" fetchPriority="high" />
+</picture>
 <video className="hero__video" muted loop playsInline autoPlay preload="none" tabIndex="-1">
 <source data-src="/assets/hero.webm" type="video/webm" />
 <source data-src="/assets/hero.mp4" type="video/mp4" />
@@ -620,7 +560,7 @@ export default function Home() {
 <div className="post-card__body">
 <time>Dec 4, 2026</time>
 <h3>
-<Link to="/blog-post-sample">How to read a rate confirmation before you sign it</Link>
+<Link to="/blog/how-to-read-a-rate-confirmation">How to read a rate confirmation before you sign it</Link>
 </h3>
 <p className="muted" style={{ "margin": "0", "fontSize": ".95rem" }}>The details that decide whether a load actually pays, checked line by line.</p>
 </div>

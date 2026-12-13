@@ -4,8 +4,9 @@ import { Link } from 'react-router-dom'
 export default function Faq() {
   return (
     <Page
-      title="FAQ: Truck Dispatch Questions | FiveWheels Trucking"
+      title="Truck Dispatch FAQ: Cost, Contracts, Authority | FiveWheels"
       description="Answers about truck dispatch: cost, contracts, authority, new MCs, paperwork, detention, TONU and coverage."
+      crumbs={[['FAQ','/faq']]}
       jsonLd={[
         {
           "@context": "https://schema.org",
@@ -17,6 +18,14 @@ export default function Faq() {
               "acceptedAnswer": {
                 "@type": "Answer",
                 "text": "A dispatcher is your back office. We search load boards and broker contacts for freight that fits your truck and lanes, negotiate the rate, send you the details and handle the paperwork. We do not own trucks or haul freight. We work for the carrier."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What is the difference between a dispatch service and a freight broker?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "A dispatch service works for the carrier: it finds and negotiates loads and handles paperwork on the carrier's behalf. A freight broker is an intermediary that arranges shipments between shippers and carriers. FiveWheels is a dispatch service. We are not a motor carrier or a freight broker, and we do not haul freight."
               }
             },
             {
@@ -151,6 +160,17 @@ export default function Faq() {
 </summary>
 <div className="ans">
 <p>A dispatcher is your back office. We search load boards and broker contacts for freight that fits your truck and lanes, negotiate the rate, send you the details and handle the paperwork. We do not own trucks or haul freight. We work for the carrier.</p>
+</div>
+</details>
+<details name="faq-page">
+<summary>What is the difference between a dispatch service and a freight broker?<span className="plus">
+<svg className="icon " aria-hidden="true" focusable="false">
+<use href="#i-plus" />
+</svg>
+</span>
+</summary>
+<div className="ans">
+<p>A dispatch service works for the carrier: it finds and negotiates loads and handles paperwork on the carrier's behalf. A freight broker is an intermediary that arranges shipments between shippers and carriers. FiveWheels is a dispatch service. We are not a motor carrier or a freight broker, and we do not haul freight. See our <Link to="/truck-dispatch-guide#dispatch-vs-broker">guide to truck dispatch</Link> for a side-by-side comparison.</p>
 </div>
 </details>
 <details name="faq-page">

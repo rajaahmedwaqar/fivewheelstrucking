@@ -4,8 +4,9 @@ import { Link } from 'react-router-dom'
 export default function Pricing() {
   return (
     <Page
-      title="Dispatch Pricing | FiveWheels Trucking"
+      title="Truck Dispatch Pricing: Percentage-of-Gross Fees | FiveWheels"
       description="Simple percentage-of-gross dispatch pricing by equipment type. No contract and no setup fees."
+      crumbs={[['Pricing','/pricing']]}
     >
  <section className="page-hero">
 <div className="container">

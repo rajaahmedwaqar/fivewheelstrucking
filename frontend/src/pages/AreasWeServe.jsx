@@ -4,8 +4,9 @@ import { Link } from 'react-router-dom'
 export default function AreasWeServe() {
   return (
     <Page
-      title="Areas We Serve | FiveWheels Trucking"
+      title="Truck Dispatch Across the Lower 48: Regions & Lanes | FiveWheels"
       description="FiveWheels dispatches carriers across the Northeast, Midwest, South and West. See regions, states and popular lanes."
+      crumbs={[['Areas we serve','/areas-we-serve']]}
     >
  <section className="page-hero">
 <div className="container">

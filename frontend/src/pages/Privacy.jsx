@@ -5,7 +5,8 @@ export default function Privacy() {
   return (
     <Page
       title="Privacy Policy | FiveWheels Trucking"
-      description="Privacy Policy for FiveWheels Trucking."
+      description="The FiveWheels Trucking privacy policy: what information we collect through this website and how it is used."
+      crumbs={[['Privacy policy','/privacy']]}
     >
  <section className="page-hero">
 <div className="container">

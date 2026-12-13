@@ -5,7 +5,8 @@ export default function Terms() {
   return (
     <Page
       title="Terms of Service | FiveWheels Trucking"
-      description="Terms of Service for FiveWheels Trucking."
+      description="The terms of service for using the FiveWheels Trucking website and dispatch services."
+      crumbs={[['Terms of service','/terms']]}
     >
  <section className="page-hero">
 <div className="container">

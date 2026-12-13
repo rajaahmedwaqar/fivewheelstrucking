@@ -5,8 +5,9 @@ import LeadForm from '../forms/LeadForm.jsx'
 export default function Contact() {
   return (
     <Page
-      title="Contact FiveWheels Trucking | Talk to a Dispatcher"
-      description="Call, email or send your details. A FiveWheels dispatcher will get back to you."
+      title="Contact FiveWheels: Talk to a Truck Dispatcher"
+      description="Talk to a FiveWheels dispatcher about load booking, rate negotiation and back-office support. Call, email or request your free load list."
+      crumbs={[['Contact','/contact']]}
     >
  <section className="page-hero">
 <div className="container">
