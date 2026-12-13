@@ -9,6 +9,6 @@ export const CONTACT = {
 
 export const NAV = [
   ['/services', 'Services'], ['/pricing', 'Pricing'], ['/how-it-works', 'How It Works'],
-  ['/areas-we-serve', 'Areas'], ['/driver-stories', 'Driver Stories'], ['/blog', 'Blog'],
+  ['/areas-we-serve', 'Areas'], ['/blog', 'Blog'],
   ['/about', 'About'], ['/contact', 'Contact'],
 ]

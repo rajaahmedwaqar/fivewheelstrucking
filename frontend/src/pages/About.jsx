@@ -19,44 +19,6 @@ export default function About() {
 <p className="lead">FiveWheels is a dispatch service for carriers. We do not own trucks or haul freight. We work for the people who do.</p>
 </div>
 </section>
-<section className="sec sec--angle s-paper" aria-labelledby="st-h">
-<div className="container two-col">
-<div className="reveal">
-<p className="eyebrow">Our story</p>
-<h2 id="st-h">Why we started <span className="u-red">FiveWheels</span>
-</h2>
-</div>
-<div className="reveal">
-<p className="lead">FiveWheels was built on a simple idea: carriers earn more when someone who knows the market handles the load hunting and the paperwork.</p>
-</div>
-</div>
-</section>
-<section className="sec sec--angle s-dark" aria-labelledby="val-h">
-<div className="container">
-<div className="sec-head">
-<h2 id="val-h">What we <span className="u-red">stand for</span>
-</h2>
-</div>
-<div className="grid g4">
-<article className="card reveal">
-<h3>You decide</h3>
-<p className="muted">We never force a load. You approve every one.</p>
-</article>
-<article className="card reveal" style={{ "--i": "1" }}>
-<h3>Straight talk</h3>
-<p className="muted">We tell you what a lane pays, what to expect, and when a load is not worth taking.</p>
-</article>
-<article className="card reveal" style={{ "--i": "2" }}>
-<h3>Always reachable</h3>
-<p className="muted">Breakdowns and broker problems do not wait for business hours. Our dispatch desk is open 24/7.</p>
-</article>
-<article className="card reveal" style={{ "--i": "3" }}>
-<h3>Your authority, your relationships</h3>
-<p className="muted">You keep your MC, your insurance and your broker relationships.</p>
-</article>
-</div>
-</div>
-</section>
 <section className="sec sec--angle s-paper" aria-labelledby="not-h">
 <div className="container two-col">
 <div>
@@ -95,6 +57,44 @@ export default function About() {
 <use href="#i-x" />
 </svg>Holding your cargo or your money</li>
 </ul>
+</div>
+</div>
+</section>
+<section className="sec sec--angle s-dark" aria-labelledby="val-h">
+<div className="container">
+<div className="sec-head">
+<h2 id="val-h">What we <span className="u-red">stand for</span>
+</h2>
+</div>
+<div className="grid g4">
+<article className="card reveal">
+<h3>You decide</h3>
+<p className="muted">We never force a load. You approve every one.</p>
+</article>
+<article className="card reveal" style={{ "--i": "1" }}>
+<h3>Straight talk</h3>
+<p className="muted">We tell you what a lane pays, what to expect, and when a load is not worth taking.</p>
+</article>
+<article className="card reveal" style={{ "--i": "2" }}>
+<h3>Always reachable</h3>
+<p className="muted">Breakdowns and broker problems do not wait for business hours. Our dispatch desk is open 24/7.</p>
+</article>
+<article className="card reveal" style={{ "--i": "3" }}>
+<h3>Your authority, your relationships</h3>
+<p className="muted">You keep your MC, your insurance and your broker relationships.</p>
+</article>
+</div>
+</div>
+</section>
+<section className="sec sec--angle s-paper" aria-labelledby="st-h">
+<div className="container two-col">
+<div className="reveal">
+<p className="eyebrow">Our story</p>
+<h2 id="st-h">Why we started <span className="u-red">FiveWheels</span>
+</h2>
+</div>
+<div className="reveal">
+<p className="lead">FiveWheels was built on a simple idea: carriers earn more when someone who knows the market handles the load hunting and the paperwork.</p>
 </div>
 </div>
 </section>

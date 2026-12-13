@@ -206,6 +206,12 @@ export default function Services() {
 <div>
 <h2 id="band-h">Ready to hand off the load search?</h2>
 <p className="lead">Call a dispatcher or send your details. No contract, no setup fees.</p>
+<p style={{ "marginTop": "1rem" }}>
+<Link to="/pricing" className="link-arrow">See pricing <svg className="icon " aria-hidden="true" focusable="false">
+<use href="#i-arrow" />
+</svg>
+</Link>
+</p>
 </div>
 <div className="btn-row">
 <Link to="/contact#start" className="btn">Request Your Free Load List <svg className="icon " aria-hidden="true" focusable="false">

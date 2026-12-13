@@ -17,3 +17,14 @@
 /* Footer column titles were <h4> straight after <h2>/<h3> content, skipping a heading level. They are now <h3>;
    this keeps their look identical to the old h4 styling. */
 .site-footer h3.footer-title { font-family: var(--font-display); font-style: italic; font-weight: 800; text-transform: uppercase; font-size: 1.3rem; line-height: inherit; letter-spacing: inherit; margin-bottom: .8rem; color: var(--amber); }
+
+/* Header phone link: tel: link beside the Get Started button. Number shown from 560px; icon-only below that, and below 480px Get Started stays in the menu only. */
+.header-phone{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;padding:0 .35rem;color:var(--text-inv);font-weight:800;font-size:.9rem;white-space:nowrap;text-decoration:none}
+.header-phone .icon{width:1.1rem;height:1.1rem;color:var(--amber)}
+.header-phone:hover{color:var(--amber)}
+@media (max-width:559px){
+  .header-phone span{display:none}
+  .header-phone{width:44px;justify-content:center;padding:0;border:2px solid var(--line-dark);border-radius:12px}
+}
+.header-cta .btn{white-space:nowrap}
+@media (max-width:479px){.header-cta .btn{display:none}}

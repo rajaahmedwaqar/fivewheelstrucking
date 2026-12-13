@@ -206,6 +206,24 @@ export default function DriverStories() {
 </Link>
 </div>
 </div>
+</section>
+<section className="sec sec--angle s-steel" aria-labelledby="band-h">
+<div className="container cta" style={{ "alignItems": "center" }}>
+<div>
+<h2 id="band-h">Ready to hand off the load search?</h2>
+<p className="lead">Call a dispatcher or send your details. No contract, no setup fees.</p>
+</div>
+<div className="btn-row">
+<Link to="/contact#start" className="btn">Request Your Free Load List <svg className="icon " aria-hidden="true" focusable="false">
+<use href="#i-arrow" />
+</svg>
+</Link>
+<a className="btn btn--outline" href="tel:+18005550100">
+<svg className="icon " aria-hidden="true" focusable="false">
+<use href="#i-phone" />
+</svg> Call (800) 555-0100</a>
+</div>
+</div>
 </section> 
     </Page>
   )

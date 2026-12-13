@@ -126,6 +126,47 @@ export default function Home() {
 </div>
 </div>
 </section>
+<section className="sec sec--angle s-steel" aria-labelledby="why-h">
+<div className="container">
+<div className="sec-head">
+<p className="eyebrow" style={{ "color": "var(--amber)" }}>Why FiveWheels</p>
+<h2 id="why-h">Dispatch that <span className="u-red">answers to you</span>
+</h2>
+</div>
+<div className="why">
+<div className="why__item reveal">
+<span className="why__n">01</span>
+<div>
+<h3>You approve every load</h3>
+<p>
+<b>We bring you the options. You make the final call.</b>
+</p>
+</div>
+</div>
+<div className="why__item reveal" style={{ "--i": "1" }}>
+<span className="why__n">02</span>
+<div>
+<h3>You keep your authority</h3>
+<p>Your MC, your insurance and your broker relationships stay yours.</p>
+</div>
+</div>
+<div className="why__item reveal">
+<span className="why__n">03</span>
+<div>
+<h3>One dispatcher who knows your truck</h3>
+<p>A dedicated dispatcher learns your lanes, preferences and numbers.</p>
+</div>
+</div>
+<div className="why__item reveal" style={{ "--i": "1" }}>
+<span className="why__n">04</span>
+<div>
+<h3>Pricing you can read</h3>
+<p>A percentage of gross, by equipment type. No setup fees and no surprise line items.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
 <section className="sec sec--angle s-dark" id="services" aria-labelledby="svc-h">
 <div className="container">
 <div className="sec-head">
@@ -367,9 +408,58 @@ export default function Home() {
 </div>
 <p className="fine">*Sample percentages. Final rates to be confirmed by FiveWheels. <Link to="/pricing">Full pricing details</Link>
 </p>
+<div className="btn-row" style={{ "marginTop": "1.6rem" }}>
+<a className="btn" href="#start">Get Your Free Load List <svg className="icon " aria-hidden="true" focusable="false">
+<use href="#i-arrow" />
+</svg>
+</a>{" "}<a className="btn btn--ghost-dark" href="tel:+18005550100">
+<svg className="icon " aria-hidden="true" focusable="false">
+<use href="#i-phone" />
+</svg> Call (800) 555-0100</a>
+</div>
 </div>
 </section>
-<section className="sec sec--angle s-dark" id="stories" aria-labelledby="vid-h">
+<section className="sec sec--angle s-dark" id="areas" aria-labelledby="area-h">
+<div className="container">
+<div className="sec-head">
+<p className="eyebrow" style={{ "color": "var(--amber)" }}>Areas we serve</p>
+<h2 id="area-h">Dispatching across <span className="u-red">the lower 48</span>
+</h2>
+</div>
+<div className="grid g4">
+<Link to="/areas-we-serve#northeast" className="card region reveal">
+<h3>Northeast</h3>
+<p>New England, New York, New Jersey and Pennsylvania.</p>
+<span className="go">View lanes <svg className="icon " aria-hidden="true" focusable="false">
+<use href="#i-arrow" />
+</svg>
+</span>
+</Link>{" "}<Link to="/areas-we-serve#midwest" className="card region reveal" style={{ "--i": "1" }}>
+<h3>Midwest</h3>
+<p>The Great Lakes, the Plains and the I-80 and I-70 corridors.</p>
+<span className="go">View lanes <svg className="icon " aria-hidden="true" focusable="false">
+<use href="#i-arrow" />
+</svg>
+</span>
+</Link>{" "}<Link to="/areas-we-serve#south" className="card region reveal" style={{ "--i": "2" }}>
+<h3>South</h3>
+<p>The Southeast, Gulf Coast, Texas and the I-10 and I-35 corridors.</p>
+<span className="go">View lanes <svg className="icon " aria-hidden="true" focusable="false">
+<use href="#i-arrow" />
+</svg>
+</span>
+</Link>{" "}<Link to="/areas-we-serve#west" className="card region reveal" style={{ "--i": "3" }}>
+<h3>West</h3>
+<p>The West Coast, Mountain West and Southwest.</p>
+<span className="go">View lanes <svg className="icon " aria-hidden="true" focusable="false">
+<use href="#i-arrow" />
+</svg>
+</span>
+</Link>
+</div>
+</div>
+</section>
+<section className="sec sec--angle s-steel" id="stories" aria-labelledby="vid-h">
 <div className="container">
 <div className="sec-head">
 <p className="eyebrow" style={{ "color": "var(--amber)" }}>Driver stories</p>
@@ -503,47 +593,6 @@ export default function Home() {
 </p>
 </div>
 </section>
-<section className="sec sec--angle s-steel" aria-labelledby="why-h">
-<div className="container">
-<div className="sec-head">
-<p className="eyebrow" style={{ "color": "var(--amber)" }}>Why FiveWheels</p>
-<h2 id="why-h">Dispatch that <span className="u-red">answers to you</span>
-</h2>
-</div>
-<div className="why">
-<div className="why__item reveal">
-<span className="why__n">01</span>
-<div>
-<h3>You approve every load</h3>
-<p>
-<b>We bring you the options. You make the final call.</b>
-</p>
-</div>
-</div>
-<div className="why__item reveal" style={{ "--i": "1" }}>
-<span className="why__n">02</span>
-<div>
-<h3>You keep your authority</h3>
-<p>Your MC, your insurance and your broker relationships stay yours.</p>
-</div>
-</div>
-<div className="why__item reveal">
-<span className="why__n">03</span>
-<div>
-<h3>One dispatcher who knows your truck</h3>
-<p>A dedicated dispatcher learns your lanes, preferences and numbers.</p>
-</div>
-</div>
-<div className="why__item reveal" style={{ "--i": "1" }}>
-<span className="why__n">04</span>
-<div>
-<h3>Pricing you can read</h3>
-<p>A percentage of gross, by equipment type. No setup fees and no surprise line items.</p>
-</div>
-</div>
-</div>
-</div>
-</section>
 <section className="sec sec--angle s-paper" id="news" aria-labelledby="blog-h">
 <NewsTicker />
 <div className="container">
@@ -599,47 +648,7 @@ export default function Home() {
 </p>
 </div>
 </section>
-<section className="sec sec--angle s-dark" id="areas" aria-labelledby="area-h">
-<div className="container">
-<div className="sec-head">
-<p className="eyebrow" style={{ "color": "var(--amber)" }}>Areas we serve</p>
-<h2 id="area-h">Dispatching across <span className="u-red">the lower 48</span>
-</h2>
-</div>
-<div className="grid g4">
-<Link to="/areas-we-serve#northeast" className="card region reveal">
-<h3>Northeast</h3>
-<p>New England, New York, New Jersey and Pennsylvania.</p>
-<span className="go">View lanes <svg className="icon " aria-hidden="true" focusable="false">
-<use href="#i-arrow" />
-</svg>
-</span>
-</Link>{" "}<Link to="/areas-we-serve#midwest" className="card region reveal" style={{ "--i": "1" }}>
-<h3>Midwest</h3>
-<p>The Great Lakes, the Plains and the I-80 and I-70 corridors.</p>
-<span className="go">View lanes <svg className="icon " aria-hidden="true" focusable="false">
-<use href="#i-arrow" />
-</svg>
-</span>
-</Link>{" "}<Link to="/areas-we-serve#south" className="card region reveal" style={{ "--i": "2" }}>
-<h3>South</h3>
-<p>The Southeast, Gulf Coast, Texas and the I-10 and I-35 corridors.</p>
-<span className="go">View lanes <svg className="icon " aria-hidden="true" focusable="false">
-<use href="#i-arrow" />
-</svg>
-</span>
-</Link>{" "}<Link to="/areas-we-serve#west" className="card region reveal" style={{ "--i": "3" }}>
-<h3>West</h3>
-<p>The West Coast, Mountain West and Southwest.</p>
-<span className="go">View lanes <svg className="icon " aria-hidden="true" focusable="false">
-<use href="#i-arrow" />
-</svg>
-</span>
-</Link>
-</div>
-</div>
-</section>
-<section className="sec sec--angle s-paper" id="faq" aria-labelledby="faq-h">
+<section className="sec sec--angle s-dark" id="faq" aria-labelledby="faq-h">
 <div className="container">
 <div className="sec-head">
 <p className="eyebrow">Questions</p>

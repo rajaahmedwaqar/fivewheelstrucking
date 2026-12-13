@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { NAV } from '../lib/contact.js'
+import { CONTACT, NAV } from '../lib/contact.js'
 import { IconSprite } from './Icon.jsx'
 
 export default function Header() {
@@ -38,6 +38,10 @@ export default function Header() {
           </Link>
           <nav className="nav" aria-label="Primary">{links}</nav>
           <div className="header-cta">
+            <a className="header-phone" href={CONTACT.phoneHref} aria-label={'Call a dispatcher ' + CONTACT.phoneDisplay}>
+              <svg className="icon" aria-hidden="true" focusable="false"><use href="#i-phone" /></svg>
+              <span>{CONTACT.phoneDisplay}</span>
+            </a>
             <Link className="btn" to="/contact#start">Get Started</Link>
             <button
               className="menu-toggle" type="button" aria-expanded={open} aria-controls="mobile-nav" aria-label="Menu"

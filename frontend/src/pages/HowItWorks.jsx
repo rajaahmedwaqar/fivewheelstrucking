@@ -46,44 +46,6 @@ export default function HowItWorks() {
 </ol>
 </div>
 </section>
-<section className="sec sec--angle s-paper" aria-labelledby="doc-h">
-<div className="container two-col">
-<div>
-<p className="eyebrow">Carrier setup checklist</p>
-<h2 id="doc-h">What to have <span className="u-red">ready</span>
-</h2>
-<p className="lead">Missing something? Tell your dispatcher and we will help you get it.</p>
-</div>
-<div className="card reveal">
-<ul className="ticks" style={{ "margin": "0" }}>
-<li>
-<svg className="icon " aria-hidden="true" focusable="false">
-<use href="#i-check" />
-</svg>MC authority letter (or your application status)</li>
-<li>
-<svg className="icon " aria-hidden="true" focusable="false">
-<use href="#i-check" />
-</svg>W-9</li>
-<li>
-<svg className="icon " aria-hidden="true" focusable="false">
-<use href="#i-check" />
-</svg>Certificate of insurance (COI)</li>
-<li>
-<svg className="icon " aria-hidden="true" focusable="false">
-<use href="#i-check" />
-</svg>Notice of assignment, if you use a factoring company</li>
-<li>
-<svg className="icon " aria-hidden="true" focusable="false">
-<use href="#i-check" />
-</svg>Driver's license, plus truck and trailer information</li>
-<li>
-<svg className="icon " aria-hidden="true" focusable="false">
-<use href="#i-check" />
-</svg>Signed dispatch agreement</li>
-</ul>
-</div>
-</div>
-</section>
 <section className="sec sec--angle s-dark" id="owner-operator" aria-labelledby="owner-operator-h">
 <div className="container two-col">
 <div className="reveal">
@@ -167,6 +129,44 @@ export default function HowItWorks() {
 <svg className="icon " aria-hidden="true" focusable="false">
 <use href="#i-check" />
 </svg>A rate floor from day one</li>
+</ul>
+</div>
+</div>
+</section>
+<section className="sec sec--angle s-paper" aria-labelledby="doc-h">
+<div className="container two-col">
+<div>
+<p className="eyebrow">Carrier setup checklist</p>
+<h2 id="doc-h">What to have <span className="u-red">ready</span>
+</h2>
+<p className="lead">Missing something? Tell your dispatcher and we will help you get it.</p>
+</div>
+<div className="card reveal">
+<ul className="ticks" style={{ "margin": "0" }}>
+<li>
+<svg className="icon " aria-hidden="true" focusable="false">
+<use href="#i-check" />
+</svg>MC authority letter (or your application status)</li>
+<li>
+<svg className="icon " aria-hidden="true" focusable="false">
+<use href="#i-check" />
+</svg>W-9</li>
+<li>
+<svg className="icon " aria-hidden="true" focusable="false">
+<use href="#i-check" />
+</svg>Certificate of insurance (COI)</li>
+<li>
+<svg className="icon " aria-hidden="true" focusable="false">
+<use href="#i-check" />
+</svg>Notice of assignment, if you use a factoring company</li>
+<li>
+<svg className="icon " aria-hidden="true" focusable="false">
+<use href="#i-check" />
+</svg>Driver's license, plus truck and trailer information</li>
+<li>
+<svg className="icon " aria-hidden="true" focusable="false">
+<use href="#i-check" />
+</svg>Signed dispatch agreement</li>
 </ul>
 </div>
 </div>
