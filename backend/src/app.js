@@ -9,6 +9,7 @@ import { createLeadsRouter } from './routes/leads.js'
 import { createMarketController } from './controllers/marketController.js'
 import { createInternalRouter, createPublicMarketRouter } from './routes/market.js'
 import * as defaultLeadsService from './services/leadsService.js'
+import * as defaultLeadNotifier from './services/notifyService.js'
 import * as defaultNewsService from './services/newsService.js'
 import * as defaultDieselService from './services/dieselService.js'
 import * as defaultSyncService from './services/syncService.js'
@@ -18,6 +19,7 @@ import { createFrontendHandler } from './middleware/frontend.js'
 // leadsService is injectable so tests can run without a database.
 export function createApp({
   leadsService = defaultLeadsService,
+  leadNotifier = defaultLeadNotifier,
   newsService = defaultNewsService,
   dieselService = defaultDieselService,
   syncService = defaultSyncService,
@@ -43,7 +45,7 @@ export function createApp({
   app.use('/api', (req, res, next) => { res.set('X-Robots-Tag', 'noindex, nofollow'); next() })
 
   app.get('/api/health', (req, res) => res.json({ ok: true }))
-  app.use('/api/leads', createLeadsRouter(createLeadsController({ leadsService })))
+  app.use('/api/leads', createLeadsRouter(createLeadsController({ leadsService, leadNotifier })))
 
   const market = createMarketController({ newsService, dieselService, syncService })
   app.use('/api/internal', createInternalRouter(market)) // POST sync (secret required)

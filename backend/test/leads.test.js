@@ -5,8 +5,10 @@ import { HttpError } from '../src/lib/HttpError.js'
 
 const valid = { name: '  Test  Driver ', phone: '(555) 555-1234', mcdot: 'mc 123456', equipment: 'Reefer', trucks: '3', lanes: 'TX to SE', message: '', website: '', source: 'contact' }
 
+const noNotifier = { notifyNewLead: async () => ({ sent: false }) } // these tests never send email
+
 async function withServer(leadsService, fn) {
-  const server = createApp({ leadsService }).listen(0)
+  const server = createApp({ leadsService, leadNotifier: noNotifier }).listen(0)
   const base = `http://localhost:${server.address().port}`
   try { await fn((path, body, init = {}) => fetch(base + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), ...init })) }
   finally { server.close() }

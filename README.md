@@ -47,6 +47,33 @@ Both forms (home: "Request My Load List", contact: "Send My Details") post to `P
 (`source` = `home` | `contact`). The server validates independently of the browser, discards honeypot hits, rate-limits
 (8 per IP per 15 min by default) and never reports success unless the row was stored.
 
+### New-lead email notifications
+
+After a lead is saved, the backend emails the business through [Resend](https://resend.com) (HTTP API, no extra package;
+code in `backend/src/services/notifyService.js`). Invalid and spam-trap submissions never send email. The visitor gets
+their success response before the email is sent, so an email problem can never turn a saved lead into a failed form;
+failures are retried once and then logged as `[lead notification] email for lead <id> failed: ...` (lead id only, no
+personal details). The same details submitted again within 10 minutes (double click, retry) produce one email; the
+duplicate row is still stored, as before.
+
+Setup:
+1. Create a free account at resend.com.
+2. **Domains -> Add domain**: add the domain you send from (e.g. `yourdomain.com`). Resend shows DNS records (SPF/DKIM TXT
+   and MX); add them in your DNS host (GoDaddy: My Products -> your domain -> DNS -> Add record) and wait for "Verified".
+3. **API Keys -> Create API key** with "Sending access". Copy it once; it starts with `re_`.
+4. Set these in `backend/.env` locally and in your host's environment settings in production:
+
+| Variable | Value |
+|---|---|
+| `RESEND_API_KEY` | the `re_...` key (secret, backend only) |
+| `LEAD_NOTIFY_TO` | the inbox that should receive leads; comma-separate several |
+| `LEAD_NOTIFY_FROM` | a sender on the verified domain, e.g. `FiveWheels Website <leads@yourdomain.com>` (the mailbox does not need to exist) |
+| `LEAD_NOTIFY_TIMEZONE` | optional, time zone for the time shown in the email, e.g. `America/Chicago` (default UTC) |
+
+If any of the first three is missing, leads are still saved and the server prints a warning at startup that no
+notifications will be sent. To test: restart the backend, submit the form on the site, then check the inbox (and spam
+folder), the `carrier_leads` table in Supabase, and Resend -> Emails for the delivery status.
+
 ## Live news ticker + diesel price box (home page)
 
 Both are filled automatically from the database; nothing on the site is hard-coded sample data.
