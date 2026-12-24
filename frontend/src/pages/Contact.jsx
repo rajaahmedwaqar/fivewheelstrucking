@@ -1,3 +1,4 @@
+import { CONTACT } from '../lib/contact.js'
 import Page from '../components/Page.jsx'
 import { Link } from 'react-router-dom'
 import LeadForm from '../forms/LeadForm.jsx'
@@ -24,10 +25,10 @@ export default function Contact() {
 <div className="container cta">
 <div>
 <h2 id="c-h">Get in touch</h2>
-<a className="phone-big" href="tel:+18005550100">
+<a className="phone-big" href={CONTACT.phoneHref}>
 <svg className="icon " aria-hidden="true" focusable="false">
 <use href="#i-phone" />
-</svg> (800) 555-0100</a>
+</svg> {CONTACT.phoneDisplay}</a>
 <ul className="ticks" style={{ "marginTop": "0" }}>
 <li>
 <svg className="icon " aria-hidden="true" focusable="false">
@@ -38,13 +39,12 @@ export default function Contact() {
 <li>
 <svg className="icon " aria-hidden="true" focusable="false">
 <use href="#i-pin" />
-</svg>123 Freight Way, Suite 100, City, ST 00000</li>
+</svg>{CONTACT.address.join(", ")}</li>
 <li>
 <svg className="icon " aria-hidden="true" focusable="false">
 <use href="#i-clock" />
 </svg>Dispatch desk: open 24/7</li>
 </ul>
-<p className="fine">PLACEHOLDER contact details. Replace with client data.</p>
 </div>
 <div>
 <LeadForm variant="contact" />

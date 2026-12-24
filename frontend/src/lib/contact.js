@@ -1,9 +1,10 @@
-// Edit contact details once here (PLACEHOLDER values from the original design - replace with client data).
+// Edit contact details once here; every page, the header and the footer read them from this file.
+// Phone and address are the business's real details. The email is still a PLACEHOLDER from the original design.
 export const CONTACT = {
-  phoneDisplay: '(800) 555-0100',
-  phoneHref: 'tel:+18005550100',
+  phoneDisplay: '(929) 408-9954',
+  phoneHref: 'tel:+19294089954',
   email: 'dispatch@fivewheelstrucking.example',
-  address: ['123 Freight Way, Suite 100', 'City, ST 00000'],
+  address: ['1928 Kings Highway', 'Brooklyn, NY 11229'],
   hours: 'Dispatch desk open 24/7',
 }
 

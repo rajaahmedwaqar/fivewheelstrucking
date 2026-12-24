@@ -1,3 +1,4 @@
+import { CONTACT } from '../lib/contact.js'
 import Page from '../components/Page.jsx'
 import { Link } from 'react-router-dom'
 
@@ -35,7 +36,7 @@ export default function Privacy() {
 <h2>Your choices</h2>
 <p>You can ask us to update or delete your information by contacting us at <a href="mailto:dispatch@fivewheelstrucking.example">dispatch@fivewheelstrucking.example</a>.</p>
 <h2>Contact</h2>
-<p>FiveWheels Trucking, 123 Freight Way, Suite 100, City, ST 00000 [placeholder address].</p>
+<p>FiveWheels Trucking, {CONTACT.address.join(", ")}. Phone: <a href={CONTACT.phoneHref}>{CONTACT.phoneDisplay}</a>.</p>
 </article>
 </div>
 </section> 

@@ -1,3 +1,4 @@
+import { CONTACT } from '../lib/contact.js'
 import Page from '../components/Page.jsx'
 import { Link } from 'react-router-dom'
 
@@ -180,10 +181,10 @@ export default function Pricing() {
 <use href="#i-arrow" />
 </svg>
 </Link>
-<a className="btn btn--outline" href="tel:+18005550100">
+<a className="btn btn--outline" href={CONTACT.phoneHref}>
 <svg className="icon " aria-hidden="true" focusable="false">
 <use href="#i-phone" />
-</svg> Call (800) 555-0100</a>
+</svg> Call {CONTACT.phoneDisplay}</a>
 </div>
 </div>
 </section> 

@@ -1,3 +1,4 @@
+import { CONTACT } from '../lib/contact.js'
 import Page from '../components/Page.jsx'
 import { homeGraph } from '../seo/schema.js'
 import NewsTicker from '../components/NewsTicker.jsx'
@@ -36,10 +37,10 @@ export default function Home() {
 <a className="btn" href="#start">Get Your Free Load List <svg className="icon " aria-hidden="true" focusable="false">
 <use href="#i-arrow" />
 </svg>
-</a>{" "}<a className="btn btn--outline" href="tel:+18005550100">
+</a>{" "}<a className="btn btn--outline" href={CONTACT.phoneHref}>
 <svg className="icon " aria-hidden="true" focusable="false">
 <use href="#i-phone" />
-</svg> Call a Dispatcher: (800) 555-0100<span className="btn__tag" title="Dispatch desk available 24/7">24/7</span>
+</svg> Call a Dispatcher: {CONTACT.phoneDisplay}<span className="btn__tag" title="Dispatch desk available 24/7">24/7</span>
 </a>
 </div>
 <ul className="hero__badges">
@@ -411,10 +412,10 @@ export default function Home() {
 <a className="btn" href="#start">Get Your Free Load List <svg className="icon " aria-hidden="true" focusable="false">
 <use href="#i-arrow" />
 </svg>
-</a>{" "}<a className="btn btn--ghost-dark" href="tel:+18005550100">
+</a>{" "}<a className="btn btn--ghost-dark" href={CONTACT.phoneHref}>
 <svg className="icon " aria-hidden="true" focusable="false">
 <use href="#i-phone" />
-</svg> Call (800) 555-0100</a>
+</svg> Call {CONTACT.phoneDisplay}</a>
 </div>
 </div>
 </section>
@@ -592,10 +593,10 @@ export default function Home() {
 <h2 id="cta-h">Let's get your <span className="accent">truck moving.</span>
 </h2>
 <p className="lead">Call now or send your details. A dispatcher will follow up, usually the same business day.</p>
-<a className="phone-big" href="tel:+18005550100">
+<a className="phone-big" href={CONTACT.phoneHref}>
 <svg className="icon " aria-hidden="true" focusable="false">
 <use href="#i-phone" />
-</svg> (800) 555-0100</a>
+</svg> {CONTACT.phoneDisplay}</a>
 <ul className="ticks" style={{ "marginTop": "0" }}>
 <li>
 <svg className="icon " aria-hidden="true" focusable="false">

@@ -16,7 +16,7 @@ if (!fs.existsSync(path.join(dist, 'index.html')) || !fs.existsSync(ssrEntry)) {
   process.exit(1)
 }
 
-const { render, headHtml, ROUTES, ARTICLES, SITE_URL, SITE_URL_IS_PLACEHOLDER } = await import(pathToFileURL(ssrEntry).href)
+const { render, headHtml, ROUTES, ARTICLES, SITE, SITE_URL, SITE_URL_IS_PLACEHOLDER } = await import(pathToFileURL(ssrEntry).href)
 const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8')
 
 const problems = []
@@ -115,7 +115,18 @@ write('llms.txt', `# FiveWheels Trucking
 
 ## Articles
 ${ARTICLES.map((a) => `- [${a.title}](${SITE_URL}${a.path}): ${a.description}`).join("\n")}
-`)
+${contactLines()}`)
+
+// Only verified contact facts (SITE.verified) are listed; nothing is written while they are empty.
+function contactLines() {
+  const { telephone, email, address: a } = SITE.verified
+  const lines = [
+    telephone && `- Phone: ${telephone} (dispatch desk open 24/7)`,
+    email && `- Email: ${email}`,
+    a && `- Address: ${[a.streetAddress, a.addressLocality, `${a.addressRegion} ${a.postalCode || ''}`.trim()].join(', ')}`,
+  ].filter(Boolean)
+  return lines.length ? `\n## Contact\n${lines.join('\n')}\n` : ''
+}
 
 // List of clean page paths, so the Express server can serve them without a ".html" and answer anything else with 404.
 write('routes.json', JSON.stringify(ROUTES.map((r) => r.path)))
