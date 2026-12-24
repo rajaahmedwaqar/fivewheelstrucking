@@ -1,0 +1,19 @@
+/* Blog article extras (checklists, copy-ready text blocks, source lines). Built from the existing design tokens.
+   Delete this import in index.css to remove them. */
+
+/* Tick-box checklists */
+.prose .checklist{list-style:none;padding-left:0;gap:.55rem}
+.checklist label{display:flex;align-items:flex-start;gap:.75rem;cursor:pointer;font-weight:inherit;letter-spacing:inherit;text-transform:none;font-size:inherit}
+.checklist input{flex:none;width:1.25rem;height:1.25rem;margin:.32rem 0 0;accent-color:var(--red);cursor:pointer}
+
+/* Copy-ready text */
+.copyblock{margin:0 0 1.6rem;border:1px solid var(--line-light);border-radius:var(--radius);overflow:hidden;background:var(--card-light)}
+.copyblock__bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.35rem .4rem .35rem 1.1rem;background:var(--ink);color:var(--text-inv);font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase}
+.copyblock__btn{min-height:40px;min-width:5.5rem;padding:0 1rem;border:2px solid var(--amber);border-radius:10px;background:var(--amber);color:var(--ink);font:800 .9rem/1 var(--font-body);cursor:pointer;transition:background .2s,color .2s}
+.copyblock__btn:hover{background:transparent;color:var(--amber)}
+.copyblock pre{margin:0;padding:1rem 1.1rem;white-space:pre-wrap;overflow-wrap:anywhere;font:500 .95rem/1.65 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--text)}
+
+/* Source line and numbered sub-headings */
+.prose .source{font-size:.98rem}
+.prose .source a{overflow-wrap:anywhere}
+.prose h3{font-size:clamp(1.25rem,2vw,1.5rem)}

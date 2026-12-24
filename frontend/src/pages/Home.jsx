@@ -2,13 +2,12 @@ import Page from '../components/Page.jsx'
 import { homeGraph } from '../seo/schema.js'
 import NewsTicker from '../components/NewsTicker.jsx'
 import DieselBox from '../components/DieselBox.jsx'
+import DriverStoriesSection from '../components/DriverStoriesSection.jsx'
 import { Link } from 'react-router-dom'
+import { ARTICLES, formatDate } from '../data/articles.js'
 import LeadForm from '../forms/LeadForm.jsx'
-import { useVideoModal } from '../hooks/useVideoModal.js'
 
 export default function Home() {
-  const { openVideo } = useVideoModal()
-
   return (
     <Page
       title="Truck Dispatch for Owner-Operators & Small Fleets | FiveWheels"
@@ -459,140 +458,7 @@ export default function Home() {
 </div>
 </div>
 </section>
-<section className="sec sec--angle s-steel" id="stories" aria-labelledby="vid-h">
-<div className="container">
-<div className="sec-head">
-<p className="eyebrow" style={{ "color": "var(--amber)" }}>Driver stories</p>
-<h2 id="vid-h">Hear it from <span className="u-red">the cab</span>
-</h2>
-<p className="lead">Short clips and longer conversations with carriers who dispatch with FiveWheels.</p>
-</div>
-<div className="grid g3">
-<div className="reveal" style={{ "--i": "0" }}>
-<button className="vcard" type="button" onClick={() => openVideo("https://www.youtube-nocookie.com/embed/PLACEHOLDER_VIDEO_ID_1", "From one truck to three")}>
-<span className="vcard__thumb">
-<span className="vcard__type">Short</span>
-<span className="vcard__play">
-<svg className="icon " aria-hidden="true" focusable="false">
-<use href="#i-play" />
-</svg>
-</span>
-<span className="vcard__dur">1:45</span>
-</span>{" "}<span className="vcard__body">
-<span className="vcard__title">From one truck to three</span>
-<span className="vcard__desc">A reefer owner-operator on growing without drowning in paperwork.</span>
-</span>
-</button>
-</div>
-<div className="reveal" style={{ "--i": "1" }}>
-<button className="vcard" type="button" onClick={() => openVideo("https://www.youtube-nocookie.com/embed/PLACEHOLDER_VIDEO_ID_2", "Why I stopped chasing the load board")}>
-<span className="vcard__thumb">
-<span className="vcard__type">Short</span>
-<span className="vcard__play">
-<svg className="icon " aria-hidden="true" focusable="false">
-<use href="#i-play" />
-</svg>
-</span>
-<span className="vcard__dur">1:20</span>
-</span>{" "}<span className="vcard__body">
-<span className="vcard__title">Why I stopped chasing the load board</span>
-<span className="vcard__desc">A flatbed driver on handing the search to a dispatcher.</span>
-</span>
-</button>
-</div>
-<div className="reveal" style={{ "--i": "2" }}>
-<button className="vcard" type="button" onClick={() => openVideo("https://www.youtube-nocookie.com/embed/PLACEHOLDER_VIDEO_ID_3", "My first 30 days on a new authority")}>
-<span className="vcard__thumb">
-<span className="vcard__type">Short</span>
-<span className="vcard__play">
-<svg className="icon " aria-hidden="true" focusable="false">
-<use href="#i-play" />
-</svg>
-</span>
-<span className="vcard__dur">2:00</span>
-</span>{" "}<span className="vcard__body">
-<span className="vcard__title">My first 30 days on a new authority</span>
-<span className="vcard__desc">What a new MC really goes through, and what helped.</span>
-</span>
-</button>
-</div>
-<div className="reveal" style={{ "--i": "0" }}>
-<button className="vcard" type="button" onClick={() => openVideo("https://www.youtube-nocookie.com/embed/PLACEHOLDER_VIDEO_ID_4", "Detention pay, explained by a driver")}>
-<span className="vcard__thumb">
-<span className="vcard__type">Short</span>
-<span className="vcard__play">
-<svg className="icon " aria-hidden="true" focusable="false">
-<use href="#i-play" />
-</svg>
-</span>
-<span className="vcard__dur">1:35</span>
-</span>{" "}<span className="vcard__body">
-<span className="vcard__title">Detention pay, explained by a driver</span>
-<span className="vcard__desc">What to log at the dock and how to get paid for waiting.</span>
-</span>
-</button>
-</div>
-<div className="reveal" style={{ "--i": "1" }}>
-<button className="vcard" type="button" onClick={() => openVideo("https://www.youtube-nocookie.com/embed/PLACEHOLDER_VIDEO_ID_5", "Ep. 12, Rates, lanes and leverage")}>
-<span className="vcard__thumb">
-<span className="vcard__type vcard__type--pod">Podcast</span>
-<span className="vcard__play">
-<svg className="icon " aria-hidden="true" focusable="false">
-<use href="#i-play" />
-</svg>
-</span>
-<span className="vcard__dur">38:10</span>
-</span>{" "}<span className="vcard__body">
-<span className="vcard__title">Ep. 12, Rates, lanes and leverage</span>
-<span className="vcard__desc">Negotiating freight rates as a small carrier.</span>
-</span>
-</button>
-</div>
-<div className="reveal" style={{ "--i": "2" }}>
-<button className="vcard" type="button" onClick={() => openVideo("https://www.youtube-nocookie.com/embed/PLACEHOLDER_VIDEO_ID_6", "Ep. 11, Running a small fleet")}>
-<span className="vcard__thumb">
-<span className="vcard__type vcard__type--pod">Podcast</span>
-<span className="vcard__play">
-<svg className="icon " aria-hidden="true" focusable="false">
-<use href="#i-play" />
-</svg>
-</span>
-<span className="vcard__dur">44:25</span>
-</span>{" "}<span className="vcard__body">
-<span className="vcard__title">Ep. 11, Running a small fleet</span>
-<span className="vcard__desc">Dispatch, drivers and cash flow in a five-truck operation.</span>
-</span>
-</button>
-</div>
-</div>
-<div className="pod-row" aria-label="Podcast">
-<div className="embed-ph reveal">
-<svg className="icon " aria-hidden="true" focusable="false">
-<use href="#i-mic" />
-</svg>
-<div>
-<h4>Spotify player goes here</h4>
-<p>Paste your Spotify podcast embed in place of this block.</p>
-</div>
-</div>
-<div className="embed-ph reveal" style={{ "--i": "1" }}>
-<svg className="icon " aria-hidden="true" focusable="false">
-<use href="#i-mic" />
-</svg>
-<div>
-<h4>Apple Podcasts player goes here</h4>
-<p>Paste your Apple Podcasts embed in place of this block.</p>
-</div>
-</div>
-</div>
-<p style={{ "marginTop": "2rem" }}>
-<Link to="/driver-stories" className="link-arrow">All stories and episodes <svg className="icon " aria-hidden="true" focusable="false">
-<use href="#i-arrow" />
-</svg>
-</Link>
-</p>
-</div>
-</section>
+<DriverStoriesSection />
 <section className="sec sec--angle s-paper" id="news" aria-labelledby="blog-h">
 <NewsTicker />
 <div className="container">
@@ -602,42 +468,20 @@ export default function Home() {
 </h2>
 </div>
 <div className="blog-layout">
-<article className="card post-card reveal" style={{ "--i": "0" }}>
+{ARTICLES.slice(0, 3).map((a, i) => (
+<article className="card post-card reveal" key={a.path} style={{ "--i": String(i % 3) }}>
 <div className="post-card__img">
-<span>Carrier tips</span>
+<span>{a.category}</span>
 </div>
 <div className="post-card__body">
-<time>Dec 4, 2026</time>
+<time dateTime={a.date}>{formatDate(a.date)}</time>
 <h3>
-<Link to="/blog/how-to-read-a-rate-confirmation">How to read a rate confirmation before you sign it</Link>
+<Link to={a.path}>{a.title}</Link>
 </h3>
-<p className="muted" style={{ "margin": "0", "fontSize": ".95rem" }}>The details that decide whether a load actually pays, checked line by line.</p>
+<p className="muted" style={{ "margin": "0", "fontSize": ".95rem" }}>{a.summary}</p>
 </div>
 </article>
-<article className="card post-card reveal" style={{ "--i": "1" }}>
-<div className="post-card__img">
-<span>Paperwork</span>
-</div>
-<div className="post-card__body">
-<time>Nov 20, 2026</time>
-<h3>
-<Link to="/blog#p2">Detention pay: what to log and when to ask</Link>
-</h3>
-<p className="muted" style={{ "margin": "0", "fontSize": ".95rem" }}>Timestamps win detention claims. Log these five things at every stop.</p>
-</div>
-</article>
-<article className="card post-card reveal" style={{ "--i": "2" }}>
-<div className="post-card__img">
-<span>Rates</span>
-</div>
-<div className="post-card__body">
-<time>Nov 6, 2026</time>
-<h3>
-<Link to="/blog#p3">Spot rates vs. contract freight for small carriers</Link>
-</h3>
-<p className="muted" style={{ "margin": "0", "fontSize": ".95rem" }}>When chasing the spot market pays off, and when it does not.</p>
-</div>
-</article>
+))}
 <DieselBox />
 </div>
 <p style={{ "marginTop": "2rem" }}>

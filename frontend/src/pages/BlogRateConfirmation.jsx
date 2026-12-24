@@ -24,7 +24,7 @@ export default function BlogRateConfirmation() {
 <div className="post-meta">
 <span>Carrier tips</span>
 <time dateTime="2026-12-04">Dec 4, 2026</time>
-<span>5 min read</span>
+<span>2 min read</span>
 <span>By the FiveWheels dispatch team</span>
 </div>
 </div>

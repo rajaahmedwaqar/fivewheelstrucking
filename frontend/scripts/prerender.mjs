@@ -16,7 +16,7 @@ if (!fs.existsSync(path.join(dist, 'index.html')) || !fs.existsSync(ssrEntry)) {
   process.exit(1)
 }
 
-const { render, headHtml, ROUTES, SITE_URL, SITE_URL_IS_PLACEHOLDER } = await import(pathToFileURL(ssrEntry).href)
+const { render, headHtml, ROUTES, ARTICLES, SITE_URL, SITE_URL_IS_PLACEHOLDER } = await import(pathToFileURL(ssrEntry).href)
 const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8')
 
 const problems = []
@@ -112,6 +112,9 @@ write('llms.txt', `# FiveWheels Trucking
 - [FAQ](${SITE_URL}/faq): cost, contracts, authority, new MCs, paperwork, detention and TONU.
 - [Areas we serve](${SITE_URL}/areas-we-serve): regions and popular lanes.
 - [Contact](${SITE_URL}/contact): talk to a dispatcher.
+
+## Articles
+${ARTICLES.map((a) => `- [${a.title}](${SITE_URL}${a.path}): ${a.description}`).join("\n")}
 `)
 
 // List of clean page paths, so the Express server can serve them without a ".html" and answer anything else with 404.

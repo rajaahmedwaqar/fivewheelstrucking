@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { CONTACT } from '../lib/contact.js'
+import { DRIVER_STORIES_LIVE } from '../lib/features.js'
 import { Icon } from './Icon.jsx'
 
 const YEAR = new Date().getFullYear()
@@ -54,7 +55,7 @@ export default function Footer() {
             <ul>
               <li><Link to="/about">About</Link></li>
               <li><Link to="/how-it-works">How it works</Link></li>
-              <li><Link to="/driver-stories">Driver stories</Link></li>
+              {DRIVER_STORIES_LIVE && <li><Link to="/driver-stories">Driver stories</Link></li>}
               <li><Link to="/blog">Blog</Link></li>
               <li><Link to="/truck-dispatch-guide">Truck dispatch guide</Link></li>
               <li><Link to="/faq">FAQ</Link></li>

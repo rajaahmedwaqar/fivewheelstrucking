@@ -15,6 +15,12 @@ import Privacy from './pages/Privacy.jsx'
 import Services from './pages/Services.jsx'
 import Terms from './pages/Terms.jsx'
 import TruckDispatchGuide from './pages/TruckDispatchGuide.jsx'
+import DetentionPay from './pages/articles/DetentionPay.jsx'
+import SpotVsContract from './pages/articles/SpotVsContract.jsx'
+import NewAuthorityChecklist from './pages/articles/NewAuthorityChecklist.jsx'
+import BrokerRedFlags from './pages/articles/BrokerRedFlags.jsx'
+import WinterLanes from './pages/articles/WinterLanes.jsx'
+import { DRIVER_STORIES_LIVE } from './lib/features.js'
 
 // The routes are shared with the server-side prerender (entry-server.jsx), which writes one static HTML file per
 // path listed in src/seo/routes.js. Add a page in both places.
@@ -33,7 +39,12 @@ export function AppRoutes() {
         <Route path="contact" element={<Contact />} />
         <Route path="blog" element={<Blog />} />
         <Route path="blog/how-to-read-a-rate-confirmation" element={<BlogRateConfirmation />} />
-        <Route path="driver-stories" element={<DriverStories />} />
+        <Route path="blog/detention-pay-what-to-log" element={<DetentionPay />} />
+        <Route path="blog/spot-rates-vs-contract-freight" element={<SpotVsContract />} />
+        <Route path="blog/new-authority-checklist" element={<NewAuthorityChecklist />} />
+        <Route path="blog/five-signs-a-broker-is-a-bad-bet" element={<BrokerRedFlags />} />
+        <Route path="blog/winter-lanes-planning-loads" element={<WinterLanes />} />
+        {DRIVER_STORIES_LIVE && <Route path="driver-stories" element={<DriverStories />} />}
         <Route path="privacy" element={<Privacy />} />
         <Route path="terms" element={<Terms />} />
         <Route path="*" element={<NotFound />} />

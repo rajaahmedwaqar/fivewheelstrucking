@@ -30,10 +30,10 @@ export function createApp({
   // Set TRUST_PROXY=1 when deployed behind a reverse proxy so rate limiting sees real visitor IPs.
   if (process.env.TRUST_PROXY) app.set('trust proxy', Number(process.env.TRUST_PROXY) || process.env.TRUST_PROXY)
   app.disable('x-powered-by')
-  // Default helmet CSP, plus video embeds (YouTube / Vimeo) for the driver-stories modal.
+  // Default helmet CSP, plus video embeds (YouTube / Vimeo) and podcast players (Spotify / Apple) for Driver Stories.
   app.use(helmet({
     contentSecurityPolicy: {
-      directives: { 'frame-src': ["'self'", 'https://www.youtube-nocookie.com', 'https://player.vimeo.com'] },
+      directives: { 'frame-src': ["'self'", 'https://www.youtube-nocookie.com', 'https://player.vimeo.com', 'https://open.spotify.com', 'https://embed.podcasts.apple.com'] },
     },
   }))
 

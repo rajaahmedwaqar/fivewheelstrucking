@@ -22,3 +22,4 @@ export function render(url) {
 export { headHtml } from './seo/head.js'
 export { SITE_URL, SITE_URL_IS_PLACEHOLDER, SITE } from './seo/site.js'
 export { ROUTES } from './seo/routes.js'
+export { ARTICLES } from './data/articles.js'
