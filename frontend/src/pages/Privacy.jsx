@@ -17,13 +17,11 @@ export default function Privacy() {
 <span>Privacy Policy</span>
 </nav>
 <h1>Privacy policy</h1>
-<p className="lead">How we handle the information you share with us. Last updated: [date].</p>
+<p className="lead">How we handle the information you share with us.</p>
 </div>
 </section>
 <section className="sec sec--angle s-paper">
 <div className="container">
-<div className="tool-note" style={{ "maxWidth": "740px", "marginBottom": "2rem" }}>
-<strong>Placeholder legal text.</strong> Have a lawyer review and complete it before launch.</div>
 <article className="prose">
 <h2>What we collect</h2>
 <p>When you fill in the carrier form on this website, we collect your name, phone number, equipment type and number of trucks. If you choose to give them, we also collect your MC or DOT number, preferred lanes and any message you write. The website does not ask for an email address, payment details, a Social Security number or a driver's license number.</p>

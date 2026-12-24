@@ -16,13 +16,11 @@ export default function Terms() {
 <span>Terms of Service</span>
 </nav>
 <h1>Terms of service</h1>
-<p className="lead">The terms that apply when you use this website and our dispatch services. Last updated: [date].</p>
+<p className="lead">The terms that apply when you use this website and our dispatch services.</p>
 </div>
 </section>
 <section className="sec sec--angle s-paper">
 <div className="container">
-<div className="tool-note" style={{ "maxWidth": "740px", "marginBottom": "2rem" }}>
-<strong>Placeholder legal text.</strong> Have a lawyer review and complete it before launch.</div>
 <article className="prose">
 <h2>Our service</h2>
 <p>FiveWheels Trucking provides dispatch services to motor carriers. We do not own trucks, broker freight or haul loads. Carriers keep their own operating authority and decide which loads to run.</p>
