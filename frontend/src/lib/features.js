@@ -8,3 +8,8 @@
 // policy (src/pages/Privacy.jsx), which currently says the site uses no cookies or outside scripts, and check
 // whether a cookie consent notice is needed for your visitors.
 export const DRIVER_STORIES_LIVE = false
+
+// TEAM_LIVE: the "Meet your dispatchers" section on the About page. While false, it is not shown at all.
+// To go live: add the real names (and optionally roles, years and photos) in src/data/team.js, set this to true,
+// then rebuild (npm run build).
+export const TEAM_LIVE = false

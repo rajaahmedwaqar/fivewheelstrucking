@@ -376,37 +376,37 @@ export default function Home() {
 <tr>
 <th scope="row">Dry van</th>
 <td className="note">General freight and steady lanes</td>
-<td className="pct">6%*</td>
+<td className="pct">6%</td>
 </tr>
 <tr>
 <th scope="row">Reefer</th>
 <td className="note">Temperature-controlled freight</td>
-<td className="pct">7%*</td>
+<td className="pct">7%</td>
 </tr>
 <tr>
 <th scope="row">Flatbed</th>
 <td className="note">Steel, lumber, machinery and other open-deck freight</td>
-<td className="pct">7%*</td>
+<td className="pct">7%</td>
 </tr>
 <tr>
 <th scope="row">Hotshot</th>
 <td className="note">Time-sensitive loads on smaller trailers</td>
-<td className="pct">8%*</td>
+<td className="pct">8%</td>
 </tr>
 <tr>
 <th scope="row">Box truck</th>
 <td className="note">Local and regional delivery</td>
-<td className="pct">8%*</td>
+<td className="pct">8%</td>
 </tr>
 <tr>
 <th scope="row">Power only</th>
 <td className="note">Drop-and-hook trailer pools</td>
-<td className="pct">6%*</td>
+<td className="pct">6%</td>
 </tr>
 </tbody>
 </table>
 </div>
-<p className="fine">*Sample percentages. Final rates to be confirmed by FiveWheels. <Link to="/pricing">Full pricing details</Link>
+<p className="fine"><Link to="/pricing">Full pricing details</Link>
 </p>
 <div className="btn-row" style={{ "marginTop": "1.6rem" }}>
 <a className="btn" href="#start">Get Your Free Load List <svg className="icon " aria-hidden="true" focusable="false">

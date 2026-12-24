@@ -1,5 +1,6 @@
 import { CONTACT } from '../lib/contact.js'
 import Page from '../components/Page.jsx'
+import TeamSection from '../components/TeamSection.jsx'
 import { Link } from 'react-router-dom'
 
 export default function About() {
@@ -99,29 +100,7 @@ export default function About() {
 </div>
 </div>
 </section>
-<section className="sec sec--angle s-steel" aria-labelledby="team-h">
-<div className="container">
-<div className="sec-head">
-<h2 id="team-h">Meet your <span className="u-red">dispatchers</span>
-</h2>
-<p className="lead">Photo, name, role and years in dispatching. Placeholder: add real names, roles and photos.</p>
-</div>
-<div className="grid g3">
-<article className="card reveal">
-<h3>Dispatcher name</h3>
-<p className="muted">Role · Years in dispatching</p>
-</article>
-<article className="card reveal" style={{ "--i": "1" }}>
-<h3>Dispatcher name</h3>
-<p className="muted">Role · Years in dispatching</p>
-</article>
-<article className="card reveal" style={{ "--i": "2" }}>
-<h3>Dispatcher name</h3>
-<p className="muted">Role · Years in dispatching</p>
-</article>
-</div>
-</div>
-</section>
+<TeamSection />
 <section className="sec sec--angle s-steel" aria-labelledby="band-h">
 <div className="container cta" style={{ "alignItems": "center" }}>
 <div>
