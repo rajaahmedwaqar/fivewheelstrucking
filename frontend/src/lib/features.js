@@ -3,4 +3,8 @@
 // DRIVER_STORIES_LIVE: the "Driver stories" videos (home page section, the /driver-stories page and its footer link).
 // While false, none of it is shown, /driver-stories answers "page not found" and it is left out of the sitemap.
 // To go live: add the real videos in src/data/driverStories.js, set this to true, then rebuild (npm run build).
+// PRIVACY: the video and podcast players come from YouTube, Spotify and Apple, which can set cookies or track
+// visitors once a player is opened. Before going live, update the "Cookies and analytics" section of the privacy
+// policy (src/pages/Privacy.jsx), which currently says the site uses no cookies or outside scripts, and check
+// whether a cookie consent notice is needed for your visitors.
 export const DRIVER_STORIES_LIVE = false

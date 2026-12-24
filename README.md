@@ -74,6 +74,31 @@ If any of the first three is missing, leads are still saved and the server print
 notifications will be sent. To test: restart the backend, submit the form on the site, then check the inbox (and spam
 folder), the `carrier_leads` table in Supabase, and Resend -> Emails for the delivery status.
 
+### Customer data: where it is and how to delete it
+
+| Data | Where it goes |
+|---|---|
+| Name, phone, equipment, trucks (required); MC/DOT, lanes, message (optional) | `carrier_leads` table in Supabase |
+| The same details | The lead notification email (Resend -> the `LEAD_NOTIFY_TO` inbox), only if notifications are configured |
+| Visitor IP address | In server memory for up to 15 minutes (form rate limit), never stored; the host's web server logs |
+
+Who can read leads: people with access to the Supabase project (dashboard), and whoever receives the notification email.
+The website and its API cannot read leads back: there is no read endpoint, and the backend's key can only insert and
+read (no update or delete). The public Supabase roles (`anon`, `authenticated`) have no access (RLS on, no policies).
+
+**Deleting a person's data** (for example when they ask): in Supabase, open **Table Editor -> carrier_leads**, find
+the rows by name or phone, select them and delete; or in **SQL Editor**:
+
+```sql
+select id, created_at, name, phone from public.carrier_leads where phone like '%5550100%';  -- find (use their digits)
+delete from public.carrier_leads where id = '<the id>';                                       -- delete one row
+```
+
+Also delete the notification email from the inbox, and the email from Resend's log if you need it removed there.
+
+**Retention:** no retention period is set yet; the business must decide one. To apply it later, for example:
+`delete from public.carrier_leads where created_at < now() - interval '<period>';`
+
 ## Live news ticker + diesel price box (home page)
 
 Both are filled automatically from the database; nothing on the site is hard-coded sample data.

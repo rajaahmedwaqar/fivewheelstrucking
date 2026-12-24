@@ -6,6 +6,8 @@
 //   LEAD_NOTIFY_FROM        sender, on a domain verified in Resend, e.g. "FiveWheels Website <leads@yourdomain.com>"
 //   LEAD_NOTIFY_TIMEZONE    optional IANA zone for the time shown in the email (default UTC), e.g. America/Chicago
 
+import crypto from 'node:crypto'
+
 const RESEND_URL = 'https://api.resend.com/emails'
 const ATTEMPT_TIMEOUT_MS = 8000
 const DUPLICATE_WINDOW_MS = 10 * 60 * 1000
@@ -18,8 +20,11 @@ export function notifyConfig(env = process.env) {
 }
 
 // Same person sending the same details twice (double click, retry, back button) gets one email, not two.
+// The fingerprint is a SHA-256 hash, so the visitor's details are never held in this map or sent anywhere as a key.
 const recent = new Map() // fingerprint -> time the notification was claimed
-const fingerprint = (l) => [l.phone.replace(/\D/g, ''), l.name.toLowerCase(), l.equipment, l.trucks, l.mc_dot ?? '', l.lanes ?? '', l.message ?? ''].join('|')
+const fingerprint = (l) => crypto.createHash('sha256')
+  .update([l.phone.replace(/\D/g, ''), l.name.toLowerCase(), l.equipment, l.trucks, l.mc_dot ?? '', l.lanes ?? '', l.message ?? ''].join('|'))
+  .digest('hex')
 function claim(key, now) {
   for (const [k, t] of recent) if (now - t > DUPLICATE_WINDOW_MS) recent.delete(k)
   if (recent.has(key)) return false

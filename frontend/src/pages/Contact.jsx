@@ -34,7 +34,7 @@ export default function Contact() {
 <svg className="icon " aria-hidden="true" focusable="false">
 <use href="#i-mail" />
 </svg>
-<a href="mailto:dispatch@fivewheelstrucking.example">dispatch@fivewheelstrucking.example</a>
+<a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
 </li>
 <li>
 <svg className="icon " aria-hidden="true" focusable="false">

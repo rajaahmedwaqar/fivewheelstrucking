@@ -1,5 +1,5 @@
 // Single source of truth for site-wide SEO facts. Only facts that are verified belong here:
-// anything still a placeholder on the site (email, social profiles) is deliberately left
+// anything still a placeholder on the site (social profiles) is deliberately left
 // out of structured data until the business confirms it. Fill the `verified` fields below once they are real.
 
 // The public origin, no trailing slash. Set VITE_SITE_URL when building for production.
@@ -25,7 +25,7 @@ export const SITE = {
   // Fill these in ONLY when verified; they are then added to the Organization schema.
   verified: {
     telephone: '+1-929-408-9954',
-    email: null,       // e.g. 'dispatch@yourdomain.com'
+    email: 'dispatch@fivewheelstrucking.com',
     address: { streetAddress: '1928 Kings Highway', addressLocality: 'Brooklyn', addressRegion: 'NY', postalCode: '11229', addressCountry: 'US' },
     sameAs: [],        // real social profile URLs
   },

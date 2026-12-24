@@ -56,6 +56,7 @@ export default function LeadForm({ variant }) {
     setSubmitting(true)
     try {
       await submitLead({ ...values, source: v.source })
+      setValues(EMPTY) // the details are saved; don't keep them in the (now hidden) form
       setDone(true)
     } catch (err) {
       if (err instanceof ApiError && err.fields) {
@@ -105,7 +106,9 @@ export default function LeadForm({ variant }) {
   }
 
   return (
-    <form className={'form' + (done ? ' is-done' : '')} noValidate onSubmit={onSubmit} aria-labelledby={`${v.id}-title`} ref={formRef}>
+    // method/action matter only if the form is submitted before JavaScript has loaded: a POST keeps the visitor's
+    // details out of the URL (browser history, server access logs). The API ignores that non-JSON body; nothing is stored.
+    <form className={'form' + (done ? ' is-done' : '')} method="post" action="/api/leads" noValidate onSubmit={onSubmit} aria-labelledby={`${v.id}-title`} ref={formRef}>
       <h3 id={`${v.id}-title`}>Request your free load list</h3>
       <p className="muted" style={{ margin: 0, fontSize: '.95rem' }}>Tell us about your truck. A dispatcher will call you back, usually the same business day.</p>
       <div className="frow">
