@@ -35,6 +35,16 @@ test('invalid input -> 422 with per-field errors, nothing saved', async () => {
   assert.equal(calls, 0)
 })
 
+test('padded phone / MC-DOT values longer than the database allows -> 422, not a failed insert', async () => {
+  let calls = 0
+  await withServer({ saveLead: async () => { calls++ } }, async (post) => {
+    const res = await post('/api/leads', { ...valid, phone: '('.repeat(5000) + '5550100000', mcdot: 'MC' + '#'.repeat(2000) + '123456' })
+    assert.equal(res.status, 422)
+    assert.deepEqual(Object.keys((await res.json()).fields).sort(), ['mcdot', 'phone'])
+  })
+  assert.equal(calls, 0)
+})
+
 test('non-object bodies are rejected and nothing is saved', async () => {
   let calls = 0
   await withServer({ saveLead: async () => { calls++ } }, async (post) => {

@@ -19,7 +19,8 @@ export function createFrontendHandler(dist) {
   const pages = readPages()
   const redirect = (req, res, to) => {
     const q = req.originalUrl.includes('?') ? req.originalUrl.slice(req.originalUrl.indexOf('?')) : ''
-    res.redirect(301, to + q)
+    // Always a path on this site: "//evil.com" or "/\evil.com" would make browsers leave the site (open redirect).
+    res.redirect(301, '/' + to.replace(/^[/\\]+/, '') + q)
   }
 
   router.use((req, res, next) => {

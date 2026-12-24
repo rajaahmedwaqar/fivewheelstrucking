@@ -51,6 +51,18 @@ test('duplicate URL forms 301 to the clean address (trailing slash, .html, index
   })
 })
 
+test('redirects never leave the site (no open redirect via //host or /\\host)', async () => {
+  await withSite(async (get) => {
+    for (const p of ['//evil.com/', '//evil.com.html', '/\\evil.com/', '///evil.com/', '//evil.com/?x=1']) {
+      const res = await get(p)
+      const to = res.headers.get('location')
+      if (to === null) continue // not redirected at all is fine
+      assert.match(to, /^\/(?![/\\])/, `${p} -> ${to}`)
+      assert.equal(new URL(to, 'https://site.test').host, 'site.test', `${p} -> ${to}`)
+    }
+  })
+})
+
 test('the old blog URL 301s to its new address', async () => {
   await withSite(async (get) => {
     for (const old of ['/blog-post-sample', '/blog-post-sample.html']) {

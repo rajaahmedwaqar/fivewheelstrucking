@@ -22,10 +22,12 @@ export function validateLead(body) {
   const phone = clean(b.phone)
   const digits = phone.replace(/\D/g, '')
   if (!phone) fields.phone = 'Please enter a phone number.'
+  else if (phone.length > 30) fields.phone = 'Phone number is too long.'
   else if (!/^[\d\s().+-]+$/.test(phone) || digits.length < 10 || digits.length > 15) fields.phone = 'Enter a 10-digit phone number.'
 
   const mcdot = clean(b.mcdot).toUpperCase()
-  if (mcdot && !MC_DOT.test(mcdot)) fields.mcdot = 'Use digits, like MC 123456 or DOT 1234567.'
+  if (mcdot.length > 30) fields.mcdot = 'MC or DOT number is too long.'
+  else if (mcdot && !MC_DOT.test(mcdot)) fields.mcdot = 'Use digits, like MC 123456 or DOT 1234567.'
 
   const equipment = clean(b.equipment)
   if (!equipment) fields.equipment = 'Choose your equipment.'
