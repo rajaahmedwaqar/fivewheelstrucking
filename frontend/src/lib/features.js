@@ -13,3 +13,8 @@ export const DRIVER_STORIES_LIVE = false
 // To go live: add the real names (and optionally roles, years and photos) in src/data/team.js, set this to true,
 // then rebuild (npm run build).
 export const TEAM_LIVE = false
+
+// TERMS_LIVE: the Terms of service page and its footer links. While false, /terms answers "page not found", it is
+// left out of the sitemap and the footer shows only the Privacy policy. The page text stays in src/pages/Terms.jsx.
+// To go live: have the terms reviewed, set this to true, then rebuild (npm run build).
+export const TERMS_LIVE = false

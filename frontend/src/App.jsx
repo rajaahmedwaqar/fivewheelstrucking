@@ -20,7 +20,7 @@ import SpotVsContract from './pages/articles/SpotVsContract.jsx'
 import NewAuthorityChecklist from './pages/articles/NewAuthorityChecklist.jsx'
 import BrokerRedFlags from './pages/articles/BrokerRedFlags.jsx'
 import WinterLanes from './pages/articles/WinterLanes.jsx'
-import { DRIVER_STORIES_LIVE } from './lib/features.js'
+import { DRIVER_STORIES_LIVE, TERMS_LIVE } from './lib/features.js'
 
 // The routes are shared with the server-side prerender (entry-server.jsx), which writes one static HTML file per
 // path listed in src/seo/routes.js. Add a page in both places.
@@ -46,7 +46,7 @@ export function AppRoutes() {
         <Route path="blog/winter-lanes-planning-loads" element={<WinterLanes />} />
         {DRIVER_STORIES_LIVE && <Route path="driver-stories" element={<DriverStories />} />}
         <Route path="privacy" element={<Privacy />} />
-        <Route path="terms" element={<Terms />} />
+        {TERMS_LIVE && <Route path="terms" element={<Terms />} />}
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

@@ -29,7 +29,7 @@ export default function Terms() {
 <h2>Carrier responsibilities</h2>
 <p>You are responsible for maintaining valid authority, insurance and safety compliance, and for the safe and lawful operation of your equipment.</p>
 <h2>No guarantees</h2>
-<p>We work to find you the best loads and rates available, but we cannot guarantee specific earnings, rates or load availability. Any sample figures on this website are for illustration only.</p>
+<p>We work to find you the best loads and rates available, but we cannot guarantee specific earnings, rates or load availability.</p>
 <h2>Website use</h2>
 <p>Content on this site is general information, provided as is.</p>
 <h2>Changes</h2>

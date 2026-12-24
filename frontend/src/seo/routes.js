@@ -2,7 +2,7 @@
 // prerendered but left out of the sitemap). Keep in sync with <AppRoutes /> in App.jsx.
 // `priority` is only a hint to crawlers about relative importance within this site.
 import { ARTICLES } from '../data/articles.js'
-import { DRIVER_STORIES_LIVE } from '../lib/features.js'
+import { DRIVER_STORIES_LIVE, TERMS_LIVE } from '../lib/features.js'
 
 export const ROUTES = [
   { path: '/', priority: 1.0 },
@@ -18,5 +18,5 @@ export const ROUTES = [
   ...ARTICLES.map((a) => ({ path: a.path, priority: 0.5 })),
   ...(DRIVER_STORIES_LIVE ? [{ path: '/driver-stories', priority: 0.4 }] : []),
   { path: '/privacy', priority: 0.2 },
-  { path: '/terms', priority: 0.2 },
+  ...(TERMS_LIVE ? [{ path: '/terms', priority: 0.2 }] : []),
 ]
