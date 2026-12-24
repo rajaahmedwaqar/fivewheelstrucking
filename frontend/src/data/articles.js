@@ -1,7 +1,7 @@
 // The blog's articles in display order (first = shown first). One list feeds the Blog page, the home page's
 // "From the blog" cards (the first three), the sitemap and llms.txt. Each article's text is its own page in
 // src/pages/articles/ (article 1 is src/pages/BlogRateConfirmation.jsx).
-// To add an article: write its page, add an entry here and add a <Route> for it in src/App.jsx.
+// To add an article: write its page, add an entry here and add its address and file to src/pages.js.
 //   title        the headline (H1 and the card title)
 //   seoTitle     the browser-tab / search-result title, at most 70 characters
 //   description  the search-result description, 70 to 160 characters

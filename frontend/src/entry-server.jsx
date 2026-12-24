@@ -18,6 +18,10 @@ export function render(url) {
   return { html, meta }
 }
 
+// The prerender loads every page's code first, so renderToString always produces the full page (never a fallback).
+// pageFor(path).file is the page's source file, used to tell the browser which code file to start downloading early.
+export { preloadAllPages, pageFor } from './pages.js'
+
 // Re-exported so the Node build script gets them from the bundle, where VITE_SITE_URL has been substituted.
 export { headHtml } from './seo/head.js'
 export { SITE_URL, SITE_URL_IS_PLACEHOLDER, SITE } from './seo/site.js'

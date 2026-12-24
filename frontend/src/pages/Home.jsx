@@ -18,12 +18,12 @@ export default function Home() {
  <section className="hero" aria-labelledby="hero-title">
 <div className="hero__media" aria-hidden="true">
 <picture>
-<source type="image/webp" srcSet="/assets/hero-poster-640.webp 640w, /assets/hero-poster.webp 1280w" sizes="100vw" />
+<source type="image/webp" srcSet="/assets/hero-poster-640.webp 640w, /assets/hero-poster-960.webp 960w, /assets/hero-poster.webp 1280w" sizes="100vw" />
 <img className="hero__poster" src="/assets/hero-poster.jpg" alt="" width="1280" height="720" fetchPriority="high" />
 </picture>
 <video className="hero__video" muted loop playsInline autoPlay preload="none" tabIndex="-1">
-<source data-src="/assets/hero.webm" type="video/webm" />
-<source data-src="/assets/hero.mp4" type="video/mp4" />
+{/* One H.264 file: every browser plays it with hardware decoding (smaller than the old WebM at higher quality). */}
+<source data-src="/assets/hero-1080.mp4" type="video/mp4" />
 </video>
 </div>
 <div className="hero__shade" aria-hidden="true">

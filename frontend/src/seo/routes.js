@@ -1,5 +1,5 @@
 // Every public page that is prerendered to static HTML and listed in sitemap.xml (pages that set noindex are
-// prerendered but left out of the sitemap). Keep in sync with <AppRoutes /> in App.jsx.
+// prerendered but left out of the sitemap). Keep in sync with the page list in src/pages.js.
 // `priority` is only a hint to crawlers about relative importance within this site.
 import { ARTICLES } from '../data/articles.js'
 import { DRIVER_STORIES_LIVE, TERMS_LIVE } from '../lib/features.js'

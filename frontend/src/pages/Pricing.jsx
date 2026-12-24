@@ -6,7 +6,7 @@ export default function Pricing() {
   return (
     <Page
       title="Truck Dispatch Pricing: Percentage-of-Gross Fees | FiveWheels"
-      description="Simple percentage-of-gross dispatch pricing by equipment type. No contract and no setup fees."
+      description="Truck dispatch pricing as a percentage of gross, set by equipment: dry van, reefer, flatbed, hotshot, box truck and power only. No contract, no setup fees."
       crumbs={[['Pricing','/pricing']]}
     >
  <section className="page-hero">

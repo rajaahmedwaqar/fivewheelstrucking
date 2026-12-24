@@ -52,14 +52,19 @@ function change(cur, prev) {
 }
 
 export async function getLatestDiesel({ repo = marketRepo, now = new Date() } = {}) {
-  const [cur, prev] = await repo.latestDiesel(SERIES[0].id, 2)
+  // All reads are independent: run them at once (one database round trip of waiting instead of seven in a row).
+  const [series, lastSuccessfulSyncAt] = await Promise.all([
+    Promise.all(SERIES.map((s) => repo.latestDiesel(s.id, 2))),
+    repo.lastSuccess('diesel'),
+  ])
+  const [[cur, prev], ...regionRows] = series
   if (!cur) return null
   const ageDays = (now.getTime() - new Date(cur.observation_date).getTime()) / 864e5
   const regions = []
-  for (const s of SERIES.slice(1)) {
-    const [r, rp] = await repo.latestDiesel(s.id, 2)
+  SERIES.slice(1).forEach((s, i) => {
+    const [r, rp] = regionRows[i]
     if (r) regions.push({ key: s.key, geography: s.geography, price: Number(r.price), observationDate: r.observation_date, change: change(r, rp)?.amount ?? null })
-  }
+  })
   return {
     geography: cur.geography,
     price: Number(cur.price),
@@ -72,7 +77,7 @@ export async function getLatestDiesel({ repo = marketRepo, now = new Date() } = 
     change: change(cur, prev),
     // Awaiting the next release: the price is shown with its real date and flagged, never passed off as current.
     isStale: ageDays > STALE_AFTER_DAYS,
-    lastSuccessfulSyncAt: await repo.lastSuccess('diesel'),
+    lastSuccessfulSyncAt,
     regions,
     source: SOURCE,
   }

@@ -30,6 +30,19 @@ export function createApp({
   // Set TRUST_PROXY=1 when deployed behind a reverse proxy so rate limiting sees real visitor IPs.
   if (process.env.TRUST_PROXY) app.set('trust proxy', Number(process.env.TRUST_PROXY) || process.env.TRUST_PROXY)
   app.disable('x-powered-by')
+
+  // One address for the website: with CANONICAL_HOST=fivewheelstrucking.com, page requests to
+  // www.fivewheelstrucking.com get a 301 to the same path on fivewheelstrucking.com (or the other way round when
+  // CANONICAL_HOST starts with "www."). Only the www/non-www twin is redirected; the API and other hosts are untouched.
+  const canonicalHost = process.env.CANONICAL_HOST?.trim().toLowerCase()
+  if (canonicalHost) {
+    app.use((req, res, next) => {
+      const host = (req.hostname || '').toLowerCase()
+      const twin = host === `www.${canonicalHost}` || `www.${host}` === canonicalHost
+      if (!twin || req.path.startsWith('/api/') || (req.method !== 'GET' && req.method !== 'HEAD')) return next()
+      res.redirect(301, `https://${canonicalHost}${req.originalUrl}`)
+    })
+  }
   // Default helmet CSP, plus video embeds (YouTube / Vimeo) and podcast players (Spotify / Apple) for Driver Stories.
   app.use(helmet({
     contentSecurityPolicy: {

@@ -12,7 +12,7 @@ export default function Footer() {
       <div className="container">
         <div className="footer-grid">
           <div className="about">
-            <img src="/assets/logo-crop-420.jpg" width="210" height="56" alt="FiveWheels Trucking" loading="lazy" />
+            <picture><source srcSet="/assets/logo-crop-420.webp" type="image/webp" /><img src="/assets/logo-crop-420.jpg" width="210" height="56" alt="FiveWheels Trucking" loading="lazy" /></picture>
             <p style={{ ...muted, maxWidth: '34ch', fontSize: '.95rem' }}>Truck dispatch for owner-operators and small fleets.</p>
             <address>
               <strong>FiveWheels Trucking</strong><br />

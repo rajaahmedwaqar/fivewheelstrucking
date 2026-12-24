@@ -34,7 +34,7 @@ export default function Header() {
       <div className="site-header">
         <div className="container">
           <Link className="brand" to="/" aria-label="FiveWheels Trucking — home">
-            <img src="/assets/logo-crop-420.jpg" width="190" height="50" alt="FiveWheels Trucking" />
+            <picture><source srcSet="/assets/logo-crop-420.webp" type="image/webp" /><img src="/assets/logo-crop-420.jpg" width="190" height="50" alt="FiveWheels Trucking" /></picture>
           </Link>
           <nav className="nav" aria-label="Primary">{links}</nav>
           <div className="header-cta">

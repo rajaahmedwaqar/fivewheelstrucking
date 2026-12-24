@@ -18,6 +18,8 @@ function makeDist() {
   fs.writeFileSync(path.join(dist, 'robots.txt'), 'User-agent: *\nAllow: /\n')
   fs.writeFileSync(path.join(dist, 'assets', 'index-abcd1234.js'), 'x')
   fs.writeFileSync(path.join(dist, 'assets', 'logo.jpg'), 'x')
+  fs.mkdirSync(path.join(dist, 'assets', 'fonts'))
+  fs.writeFileSync(path.join(dist, 'assets', 'fonts', 'inter.woff2'), 'x')
   fs.writeFileSync(path.join(dist, 'routes.json'), JSON.stringify(['/', '/about', '/blog', '/blog/post']))
   return dist
 }
@@ -87,7 +89,8 @@ test('robots.txt, assets and cache headers', async () => {
   await withSite(async (get) => {
     assert.equal((await get('/robots.txt')).status, 200)
     assert.match((await get('/assets/index-abcd1234.js')).headers.get('cache-control'), /immutable/)
-    assert.match((await get('/assets/logo.jpg')).headers.get('cache-control'), /max-age=86400/)
+    assert.match((await get('/assets/logo.jpg')).headers.get('cache-control'), /max-age=2592000/)
+    assert.match((await get('/assets/fonts/inter.woff2')).headers.get('cache-control'), /max-age=31536000, immutable/)
     assert.equal((await get('/about')).headers.get('cache-control'), 'no-cache')
   })
 })
@@ -99,4 +102,25 @@ test('API responses are marked noindex and unknown API paths stay JSON 404s', as
     assert.match(res.headers.get('x-robots-tag'), /noindex/)
     assert.match(res.headers.get('content-type'), /json/)
   })
+})
+
+test('CANONICAL_HOST: www twin 301s to the bare domain (path and query kept); API and other hosts untouched', async () => {
+  const http = await import('node:http')
+  process.env.CANONICAL_HOST = 'fivewheelstrucking.com'
+  try {
+    await withSite(async (get) => {
+      const port = new URL((await get('/')).url).port
+      const req = (p, host, method = 'GET') => new Promise((resolve, reject) => {
+        http.request({ host: 'localhost', port, path: p, method, headers: { Host: host } }, (res) => { res.resume(); resolve(res) }).on('error', reject).end()
+      })
+      let r = await req('/about?x=1', 'www.fivewheelstrucking.com')
+      assert.equal(r.statusCode, 301)
+      assert.equal(r.headers.location, 'https://fivewheelstrucking.com/about?x=1')
+      assert.equal((await req('/about', 'fivewheelstrucking.com')).statusCode, 200)
+      assert.equal((await req('/api/health', 'www.fivewheelstrucking.com')).statusCode, 200)
+      assert.equal((await req('/about', 'localhost')).statusCode, 200)
+      r = await req('//evil.com/', 'www.fivewheelstrucking.com')
+      assert.equal(new URL(r.headers.location).host, 'fivewheelstrucking.com')
+    })
+  } finally { delete process.env.CANONICAL_HOST }
 })

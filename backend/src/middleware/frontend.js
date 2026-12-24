@@ -41,8 +41,12 @@ export function createFrontendHandler(dist) {
     index: false,
     redirect: false,
     setHeaders(res, file) {
+      // Hashed JS/CSS: the name changes whenever the content does, so cache for a year.
+      // Fonts: fixed files; cache for a year (give a replacement font a new file name).
+      // Other assets (images, video): 30 days; when replacing one, give it a new file name so visitors get it at once.
       if (/[\\/]assets[\\/].+-[\w-]{8}\.(js|css)$/.test(file)) res.set('Cache-Control', 'public, max-age=31536000, immutable')
-      else if (/[\\/]assets[\\/]/.test(file)) res.set('Cache-Control', 'public, max-age=86400')
+      else if (/[\\/]assets[\\/]fonts[\\/]/.test(file)) res.set('Cache-Control', 'public, max-age=31536000, immutable')
+      else if (/[\\/]assets[\\/]/.test(file)) res.set('Cache-Control', 'public, max-age=2592000')
       else res.set('Cache-Control', 'no-cache')
     },
   }))

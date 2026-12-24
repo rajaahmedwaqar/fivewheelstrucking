@@ -16,8 +16,23 @@ if (!fs.existsSync(path.join(dist, 'index.html')) || !fs.existsSync(ssrEntry)) {
   process.exit(1)
 }
 
-const { render, headHtml, ROUTES, ARTICLES, SITE, SITE_URL, SITE_URL_IS_PLACEHOLDER } = await import(pathToFileURL(ssrEntry).href)
+const { render, headHtml, ROUTES, ARTICLES, SITE, SITE_URL, SITE_URL_IS_PLACEHOLDER, preloadAllPages, pageFor } = await import(pathToFileURL(ssrEntry).href)
 const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8')
+await preloadAllPages() // every page's code is loaded, so each render below is the complete page
+
+// Each page's code is a separate file (src/pages.js). Vite's manifest says which file (and shared chunks) a page needs,
+// so every HTML page asks the browser to download them right away, in parallel with the main script.
+const manifestFile = path.join(dist, '.vite', 'manifest.json')
+const manifest = JSON.parse(fs.readFileSync(manifestFile, 'utf8'))
+const entryFiles = new Set()
+for (const e of Object.values(manifest).filter((m) => m.isEntry)) { entryFiles.add(e.file); (e.imports || []).forEach((k) => entryFiles.add(manifest[k].file)) }
+function pageModules(srcFile) {
+  const out = new Set()
+  const add = (key) => { const m = manifest[key]; if (!m || entryFiles.has(m.file) || out.has(m.file)) return; out.add(m.file); (m.imports || []).forEach(add) }
+  if (!manifest[srcFile]) throw new Error(`prerender: ${srcFile} is not in the Vite manifest`)
+  add(srcFile)
+  return [...out].map((file) => `<link rel="modulepreload" crossorigin href="/${file}">`)
+}
 
 const problems = []
 const seen = { title: new Map(), description: new Map() }
@@ -29,17 +44,18 @@ const verification = [
   process.env.BING_SITE_VERIFICATION && `<meta name="msvalidate.01" content="${process.env.BING_SITE_VERIFICATION}">`,
 ].filter(Boolean)
 
-function buildPage(html, meta) {
+function buildPage(html, meta, route) {
   let out = template
     .replace(/<title>[\s\S]*?<\/title>\s*/i, '')
     .replace(/<meta name="description"[^>]*>\s*/i, '')
   const head = [
     headHtml(meta),
+    ...pageModules(pageFor(route).file),
     ...verification,
     // Without JavaScript the scroll-reveal animation would leave sections invisible, so show everything.
     '<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>',
   ]
-  if (meta.path === '/') head.push('<link rel="preload" as="image" type="image/webp" imagesrcset="/assets/hero-poster-640.webp 640w, /assets/hero-poster.webp 1280w" imagesizes="100vw" media="(max-width: 767px)" fetchpriority="high">')
+  if (meta.path === '/') head.push('<link rel="preload" as="image" type="image/webp" imagesrcset="/assets/hero-poster-640.webp 640w, /assets/hero-poster-960.webp 960w, /assets/hero-poster.webp 1280w" imagesizes="100vw" media="(max-width: 767px)" fetchpriority="high">')
   out = out.replace('</head>', `    ${head.join('\n    ')}\n  </head>`)
   if (!out.includes('<div id="root"></div>')) throw new Error('index.html template has no empty <div id="root"></div>')
   return out.replace('<div id="root"></div>', `<div id="root">${html}</div>`)
@@ -60,12 +76,12 @@ for (const { path: route, priority } of ROUTES) {
   if (h1 !== 1) problems.push(`${route}: expected exactly one <h1>, found ${h1}`)
   if (meta.path !== route) problems.push(`${route}: canonical path is ${meta.path}`)
   if (meta.title.length > 70) problems.push(`${route}: title is ${meta.title.length} characters (keep it under about 60-70)`)
-  if (meta.description.length < 70 || meta.description.length > 165) problems.push(`${route}: description is ${meta.description.length} characters (aim for 70-160)`)
+  if (meta.description.length < 70 || meta.description.length > 160) problems.push(`${route}: description is ${meta.description.length} characters (aim for 70-160)`)
   for (const k of ['title', 'description']) {
     if (seen[k].has(meta[k])) problems.push(`${route}: duplicate ${k} (also used by ${seen[k].get(meta[k])})`)
     seen[k].set(meta[k], route)
   }
-  write(route === '/' ? 'index.html' : `${route.slice(1)}.html`, buildPage(html, meta))
+  write(route === '/' ? 'index.html' : `${route.slice(1)}.html`, buildPage(html, meta, route))
   if (!meta.noindex) indexable.push({ route, priority })
 }
 
@@ -73,14 +89,17 @@ for (const { path: route, priority } of ROUTES) {
 {
   const { html, meta } = render('/__not-found__')
   if (!meta?.noindex) problems.push('404 page must be noindex')
-  write('404.html', buildPage(html, meta))
+  write('404.html', buildPage(html, meta, '/__not-found__'))
 }
 
-// Sitemap: indexable pages only.
+// Sitemap: indexable pages only. Articles carry their real publication date as <lastmod>; other pages have no
+// reliable modification date, so none is invented for them.
 const urlOf = (r) => SITE_URL + (r === '/' ? '/' : r)
+const articleDate = new Map(ARTICLES.map((a) => [a.path, a.date]))
+const lastmod = (r) => (articleDate.get(r) ? `\n    <lastmod>${articleDate.get(r)}</lastmod>` : '')
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${indexable.map(({ route, priority }) => `  <url>\n    <loc>${urlOf(route)}</loc>\n    <priority>${priority.toFixed(1)}</priority>\n  </url>`).join('\n')}
+${indexable.map(({ route, priority }) => `  <url>\n    <loc>${urlOf(route)}</loc>${lastmod(route)}\n    <priority>${priority.toFixed(1)}</priority>\n  </url>`).join('\n')}
 </urlset>
 `)
 
@@ -128,11 +147,14 @@ function contactLines() {
   return lines.length ? `\n## Contact\n${lines.join('\n')}\n` : ''
 }
 
+// The manifest was only needed above; it is not part of the website.
+fs.rmSync(path.join(dist, '.vite'), { recursive: true, force: true })
+
 // List of clean page paths, so the Express server can serve them without a ".html" and answer anything else with 404.
 write('routes.json', JSON.stringify(ROUTES.map((r) => r.path)))
 
 if (SITE_URL_IS_PLACEHOLDER) {
-  console.warn(`\nprerender: WARNING - VITE_SITE_URL is not set, so canonical URLs, sitemap and Open Graph use the placeholder ${SITE_URL}.\n           Build with VITE_SITE_URL=https://your-real-domain before deploying.\n`)
+  console.warn(`\nprerender: WARNING - the site address is ${SITE_URL}, which is not a public domain: canonical URLs, sitemap and\n           Open Graph point there. Unset VITE_SITE_URL (or set it to the real domain) before deploying.\n`)
 }
 if (problems.length) {
   console.error('prerender: SEO checks failed:\n - ' + problems.join('\n - '))

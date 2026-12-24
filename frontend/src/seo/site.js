@@ -2,10 +2,11 @@
 // anything still a placeholder on the site (social profiles) is deliberately left
 // out of structured data until the business confirms it. Fill the `verified` fields below once they are real.
 
-// The public origin, no trailing slash. Set VITE_SITE_URL when building for production.
-const FALLBACK_URL = 'https://www.fivewheelstrucking.example'
-export const SITE_URL = (import.meta.env.VITE_SITE_URL || FALLBACK_URL).replace(/\/+$/, '')
-export const SITE_URL_IS_PLACEHOLDER = SITE_URL === FALLBACK_URL
+// The public origin, no trailing slash: the business's domain, without "www." (www.fivewheelstrucking.com should
+// 301-redirect here; see CANONICAL_HOST in backend/.env.example). VITE_SITE_URL overrides it, e.g. for a staging copy.
+const PRODUCTION_URL = 'https://fivewheelstrucking.com'
+export const SITE_URL = (import.meta.env.VITE_SITE_URL || PRODUCTION_URL).replace(/\/+$/, '')
+export const SITE_URL_IS_PLACEHOLDER = /\.example$|localhost|127\.0\.0\.1/.test(new URL(SITE_URL).hostname)
 
 export const SITE = {
   name: 'FiveWheels Trucking',

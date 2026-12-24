@@ -35,6 +35,16 @@ Build the frontend with your real address (`VITE_SITE_URL=https://your-domain np
 Set `FRONTEND_ORIGIN` (CORS) to your site's origin if the frontend is hosted separately, and build the frontend with `VITE_API_URL` pointing at the API.
 Set `TRUST_PROXY=1` when running behind a reverse proxy so rate limiting sees real visitor IPs.
 
+## Pages, code loading and caching
+
+- Pages and their addresses are listed in `frontend/src/pages.js` (and in `frontend/src/seo/routes.js` for the prerender
+  and sitemap). Each page's code is a separate file: a visitor downloads only the page they open. Another page's code is fetched the moment a
+  link to it is hovered, touched or focused, so moving between pages stays fast without loading every page up front.
+- Caching: hashed JS/CSS and fonts are cached for a year; other files in `frontend/public/assets/` (images, video) for
+  30 days. **When you replace an image or the video, give the new file a new name** (and update the reference), or
+  returning visitors may see the old one for up to 30 days.
+- The home video is `public/assets/hero-1080.mp4` (H.264, no sound, desktop and tablet only; phones show the poster).
+
 ## SEO and AI search
 
 Every public page is prerendered to static HTML at build time, with unique titles/descriptions, canonical URLs, Open Graph tags, JSON-LD, `sitemap.xml`, `robots.txt` and `llms.txt`.
