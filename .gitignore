@@ -10,3 +10,5 @@ _design_extract/
 .vscode/
 .claude/
 dist-ssr/
+
+demo/*.mp4
